@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
-import { GoogleMap, useJsApiLoader, OverlayView } from '@react-google-maps/api';
+import { GoogleMap, OverlayView } from '@react-google-maps/api';
+import { useGoogleMaps } from '../hooks/useGoogleMaps';
 import './MapView.css';
 
 const CHICKPET_CENTER = { lat: 12.9699, lng: 77.5757 };
@@ -43,9 +44,7 @@ export default function MapView({ navigate, mode }) {
   const [pinPos, setPinPos]       = useState(null);
   const [confirmed, setConfirmed] = useState(false);
 
-  const { isLoaded, loadError } = useJsApiLoader({
-    googleMapsApiKey: process.env.REACT_APP_GOOGLE_MAPS_KEY,
-  });
+  const { isLoaded, loadError } = useGoogleMaps();
 
   const onLoad     = useCallback(m => setMap(m), []);
   const onUnmount  = useCallback(() => setMap(null), []);

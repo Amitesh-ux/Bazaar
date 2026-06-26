@@ -1,7 +1,7 @@
 import './ShopInventory.css';
 
-export default function ShopInventory({ navigate, goBack, resetTo, params = {}, cart, addToCart }) {
-  const shop = params.shop || null;
+export default function ShopInventory({ navigate, goBack, resetTo, params = {}, cart, shops = [] }) {
+  const shop = shops.find(s => s.id === params.shopId) || null;
   const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
 
   if (!shop) {
@@ -48,8 +48,8 @@ export default function ShopInventory({ navigate, goBack, resetTo, params = {}, 
           return (
             <div
               key={product.id}
-              className="si-card"
-              onClick={() => navigate('productDetail', { product, shop })}
+              className={`si-card ${!product.stock ? 'si-card--oos' : ''}`}
+              onClick={() => navigate('productDetail', { productId: product.id, shopId: shop.id })}
             >
               <div className="si-card-img">
                 <span className="si-card-emoji">{product.emoji}</span>
@@ -57,6 +57,7 @@ export default function ShopInventory({ navigate, goBack, resetTo, params = {}, 
               <div className="si-card-body">
                 <span className="si-card-name">{product.name}</span>
                 <span className="si-card-price">Rs {product.price.toLocaleString('en-IN')}</span>
+                {!product.stock && <span className="si-oos-badge">Out of Stock</span>}
                 {inCart && (
                   <span className="si-in-cart">In cart ×{inCart.qty}</span>
                 )}

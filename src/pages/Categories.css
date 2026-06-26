@@ -1,0 +1,114 @@
+.cat-root {
+    width: 100%;
+    height: 100%;
+    background: #F5E6A3;
+    display: flex;
+    flex-direction: column;
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+  }
+  
+  .cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    background: #EDD96A;
+    border-bottom: 1px solid #c9a84c;
+  }
+  
+  .cat-wordmark {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2C1A0E;
+  }
+  
+  .cat-back, .cat-cart-btn {
+    font-size: 18px;
+    cursor: pointer;
+    color: #2C1A0E;
+  }
+  
+  .cat-search {
+    padding: 12px 16px 8px;
+    background: #EDD96A;
+    border-bottom: 1px solid #c9a84c;
+  }
+  
+  .cat-search-input {
+    width: 100%;
+    padding: 9px 14px;
+    border-radius: 20px;
+    border: 1px solid #c9a84c;
+    background: #fff;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: #2C1A0E;
+    outline: none;
+    box-sizing: border-box;
+  }
+  
+  .cat-search-input:focus {
+    border-color: #1A7A5E;
+  }
+  
+  .cat-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  
+  .cat-grid::-webkit-scrollbar { display: none; }
+  
+  .cat-tile {
+    background: #5EC4A8;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  
+  .cat-tile:hover  { background: #2D9E7E; }
+  .cat-tile:active { background: #1A7A5E; }
+  
+  .cat-tile-emoji {
+    font-size: 28px;
+  }
+  
+  .cat-tile-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+  }
+  
+  .cat-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #c9a84c;
+  }
+  
+  .cat-explore-btn {
+    width: 100%;
+    padding: 12px;
+    background: #B5294A;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  
+  .cat-explore-btn:hover { opacity: 0.9; }
