@@ -199,3 +199,42 @@
   .finish-btn:hover {
     background: #8a1f38;
   }
+
+  .asp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    background: #EDD96A;
+    border-bottom: 1px solid #c9a84c;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  
+  .asp-back {
+    font-size: 20px;
+    cursor: pointer;
+    color: #2C1A0E;
+    width: 24px;
+  }
+  
+  .asp-wordmark {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2C1A0E;
+  }
+  
+  .asp-cancel {
+    font-size: 20px;
+    cursor: pointer;
+    color: #B5294A;
+    width: 24px;
+    text-align: right;
+    font-weight: bold;
+  }
+  
+  .asp-cancel:hover {
+    opacity: 0.7;
+  }

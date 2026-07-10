@@ -14,7 +14,7 @@ const EMOJI_PALETTE = ['🥻', '💍', '📚', '💎', '🍱', '📝', '🛍️'
  * Calls onNext(shopDraft) where shopDraft has everything needed to build
  * a shop object except `products` (handled in the next step).
  */
-export default function AddShopDetails({ locateResult, onNext, onBack }) {
+export default function AddShopDetails({ locateResult, onNext, onBack, onCancel }) {
   const [name, setName] = useState(locateResult?.name || '');
   const [category, setCategory] = useState('');
   const [locality, setLocality] = useState('');
@@ -56,8 +56,8 @@ export default function AddShopDetails({ locateResult, onNext, onBack }) {
             onBack();
           }}
         >←</span>
-        <span className="asd-wordmark">BATTE</span>
-        <span style={{ width: 24 }} />
+        <span className="asd-wordmark">SigraFind</span>
+        <span className="asd-cancel" onClick={onCancel}>✕</span>
       </div>
 
 

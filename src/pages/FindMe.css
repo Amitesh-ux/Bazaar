@@ -115,6 +115,7 @@
 
 /* ── Map ── */
 .fm-map-container {
+  position: relative;
   flex: 1;
   position: relative;
   min-height: 0;

@@ -99,7 +99,7 @@ export default function Orders({ navigate, goBack }) {
       {/* Header */}
       <div className="or-header">
         <span className="or-back" onClick={goBack}>←</span>
-        <span className="or-wordmark">BATTE</span>
+        <span className="or-wordmark">SigraFind</span>
         <span className="or-home-icon" onClick={() => navigate('cities')}>🏠</span>
       </div>
 

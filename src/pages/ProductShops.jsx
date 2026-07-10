@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LOCALITIES } from '../constants/localities';
 import './ProductShops.css';
 
 function getMatches(query, sort, shops) {
@@ -23,7 +24,22 @@ export default function ProductShops({ navigate, goBack, resetTo, params = {}, c
 
   function handleSearch(e) {
     e.preventDefault();
-    setActiveQuery(search.trim());
+    const query = search.trim();
+    if (!query) return;
+  
+    // 🆕 Check if the search query matches a locality
+    const matchedLocality = LOCALITIES.find(loc => 
+      loc.area.toLowerCase() === query.toLowerCase() ||
+      loc.area.toLowerCase().includes(query.toLowerCase())
+    );
+  
+    if (matchedLocality) {
+      // If it's a locality, go to LocalityShops
+      navigate('localityShops', { locality: matchedLocality.area });
+    } else {
+      // Otherwise, search products
+      setActiveQuery(query);
+    }
   }
 
   return (
@@ -32,7 +48,7 @@ export default function ProductShops({ navigate, goBack, resetTo, params = {}, c
       {/* ── Header ── */}
       <div className="ps-header">
         <span className="ps-back" onClick={goBack}>←</span>
-        <span className="ps-wordmark">BATTE</span>
+        <span className="ps-wordmark">SigraFind</span>
         <button className="ps-cart-btn" onClick={() => navigate('cart')}>
           🛒{cartCount > 0 && <span className="ps-cart-badge">{cartCount}</span>}
         </button>

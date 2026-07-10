@@ -23,7 +23,7 @@ function Categories({ navigate, goBack }) {
     <div className="cat-root">
       <div className="cat-header">
         <span className="cat-back" onClick={goBack}>←</span>
-        <span className="cat-wordmark">BATTE</span>
+        <span className="cat-wordmark">SigraFind</span>
         <span className="cat-cart-btn" onClick={() => navigate('cart')}>🛒</span>
       </div>
 

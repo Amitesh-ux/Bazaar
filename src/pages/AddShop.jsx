@@ -44,19 +44,18 @@ const AddShop = ({ addShop, setVendorShopId, setDevRole, goBack }) => {
       // Ensure products array exists
       products: productsData.products || []
     };
-
+  
     // Call addShop from App.js
     const newShop = addShop(finalShop);
     
     // Set vendor to this new shop
     setVendorShopId(newShop.id);
     
+    // Show success message before switching
+    alert(`🎉 "${finalShop.name}" has been created successfully!`);
+    
     // Switch to vendor role
     setDevRole('vendor');
-    
-    // Navigate to VendorPanel (handled by App.js routing)
-    // goBack() would take us to previous screen, but we want to land in VendorPanel
-    // The app should already route based on devRole change
   };
 
   const handleBack = () => {
@@ -76,6 +75,15 @@ const AddShop = ({ addShop, setVendorShopId, setDevRole, goBack }) => {
     }
   };
 
+  const handleCancel = () => {
+    if (window.confirm('Are you sure you want to cancel? Your progress will be lost.')) {
+      // Exit to empty Shop Owner page
+      setDevRole('vendor');
+      // goBack will take us to the vendor tab
+      goBack();
+    }
+  };
+
   // Render current step
   const renderStep = () => {
     switch (step) {
@@ -84,6 +92,7 @@ const AddShop = ({ addShop, setVendorShopId, setDevRole, goBack }) => {
           <AddShopLocate
             onLocated={handleLocated}
             onBack={handleBack}
+            onCancel={handleCancel}
           />
         );
       case 'details':
@@ -92,6 +101,7 @@ const AddShop = ({ addShop, setVendorShopId, setDevRole, goBack }) => {
             locateResult={shopDraft}
             onNext={handleDetailsNext}
             onBack={handleBack}
+            onCancel={handleCancel}
           />
         );
       case 'products':
@@ -100,6 +110,7 @@ const AddShop = ({ addShop, setVendorShopId, setDevRole, goBack }) => {
             shopDraft={shopDraft}
             onNext={handleProductsNext}
             onBack={handleBack}
+            onCancel={handleCancel}
           />
         );
       default:

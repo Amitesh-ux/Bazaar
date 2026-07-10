@@ -1,6 +1,8 @@
+// LocalityShops.jsx
 import { useState, useCallback } from 'react';
 import { GoogleMap, OverlayView } from '@react-google-maps/api';
 import { useGoogleMaps } from '../hooks/useGoogleMaps';
+import { LOCALITIES } from '../constants/localities'; // NEW: Import localities
 import './LocalityShops.css';
 
 const MAP_STYLES = [
@@ -26,6 +28,10 @@ const MAP_OPTIONS = {
 const SORT_OPTIONS = ['Nearest', 'Open Now', 'A–Z'];
 
 function centroid(shops) {
+  if (shops.length === 0) {
+    // Return default center if no shops
+    return { lat: 12.9699, lng: 77.5757 };
+  }
   const lat = shops.reduce((s, sh) => s + sh.position.lat, 0) / shops.length;
   const lng = shops.reduce((s, sh) => s + sh.position.lng, 0) / shops.length;
   return { lat, lng };
@@ -33,8 +39,17 @@ function centroid(shops) {
 
 export default function LocalityShops({ navigate, goBack, params = {}, cart, shops = [] }) {
   const locality = params.locality || '';
-  const localityShops = shops.filter(s => s.locality === locality);
-  const center = localityShops.length ? centroid(localityShops) : { lat: 12.9699, lng: 77.5757 };
+  
+  // Find locality info from constants
+  const localityInfo = LOCALITIES.find(l => l.area === locality);
+  
+  // Filter shops for this locality
+  const localityShops = shops.filter(s => s.area.toLowerCase() === locality.toLowerCase());
+  const hasShops = localityShops.length > 0;
+  
+  // Center: use shop centroid if shops exist, otherwise use predefined position
+  const center = hasShops ? centroid(localityShops) : localityInfo?.position || { lat: 12.9699, lng: 77.5757 };
+  
   const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
 
   const [selectedShop, setSelectedShop] = useState(null);
@@ -58,7 +73,7 @@ export default function LocalityShops({ navigate, goBack, params = {}, cart, sho
       {/* ── Header ── */}
       <div className="ls-header">
         <span className="ls-back" onClick={goBack}>←</span>
-        <span className="ls-wordmark">BATTE</span>
+        <span className="ls-wordmark">SigraFind</span>
         <button className="ls-cart-btn" onClick={() => navigate('cart')}>
           🛒{cartCount > 0 && <span className="ls-cart-badge">{cartCount}</span>}
         </button>
@@ -113,50 +128,72 @@ export default function LocalityShops({ navigate, goBack, params = {}, cart, sho
               </span>
               <button
                 className="ls-popup-go"
-                onClick={() => navigate('shopInventory', { shopId: selectedShop.id })}
+                onClick={() => navigate('vendorShopView', { shopId: selectedShop.id })}
               >→</button>
             </div>
           </div>
         )}
       </div>
 
-      {/* ── Sheet header with sort ── */}
-      <div className="ls-sheet-top">
-        <span className="ls-sheet-title">Shops in {locality}</span>
-        <div className="ls-sort-wrap">
-          <button className="ls-sort-btn" onClick={() => setSortOpen(o => !o)}>⇅ Sort</button>
-          {sortOpen && (
-            <div className="ls-sort-dropdown">
-              {SORT_OPTIONS.map(opt => (
-                <button
-                  key={opt}
-                  className={`ls-sort-opt ${activeSort === opt ? 'ls-sort-opt-active' : ''}`}
-                  onClick={() => { setActiveSort(opt); setSortOpen(false); }}
-                >{opt}</button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* ── Shop list ── */}
-      <div className="ls-list">
-        {sorted.map(shop => (
-          <div key={shop.id} className="ls-card" onClick={() => navigate('shopInventory', { shopId : shop.id })}>
-            <div className="ls-card-left">{shop.emoji}</div>
-            <div className="ls-card-body">
-              <div className="ls-card-top">
-                <span className="ls-card-name">{shop.name}</span>
-                <span className={`ls-badge ${shop.open ? 'ls-badge-open' : 'ls-badge-closed'}`}>
-                  {shop.open ? 'Open' : 'Closed'}
-                </span>
+      {/* ── Sheet header with sort (only if shops exist) ── */}
+      {hasShops && (
+        <div className="ls-sheet-top">
+          <span className="ls-sheet-title">Shops in {locality}</span>
+          <div className="ls-sort-wrap">
+            <button className="ls-sort-btn" onClick={() => setSortOpen(o => !o)}>⇅ Sort</button>
+            {sortOpen && (
+              <div className="ls-sort-dropdown">
+                {SORT_OPTIONS.map(opt => (
+                  <button
+                    key={opt}
+                    className={`ls-sort-opt ${activeSort === opt ? 'ls-sort-opt-active' : ''}`}
+                    onClick={() => { setActiveSort(opt); setSortOpen(false); }}
+                  >{opt}</button>
+                ))}
               </div>
-              <span className="ls-card-area">📍 {shop.area}</span>
-              <span className="ls-card-category">{shop.category}</span>
-            </div>
-            <div className="ls-card-arrow">→</div>
+            )}
           </div>
-        ))}
+        </div>
+      )}
+
+      {/* ── Shop list OR Empty state ── */}
+      <div className="ls-list">
+        {hasShops ? (
+          // Show shops if they exist
+          sorted.map(shop => (
+            <div key={shop.id} className="ls-card" onClick={() => navigate('vendorShopView', { shopId: shop.id })}>
+              <div className="ls-card-left">{shop.emoji}</div>
+              <div className="ls-card-body">
+                <div className="ls-card-top">
+                  <span className="ls-card-name">{shop.name}</span>
+                  <span className={`ls-badge ${shop.open ? 'ls-badge-open' : 'ls-badge-closed'}`}>
+                    {shop.open ? 'Open' : 'Closed'}
+                  </span>
+                </div>
+                <span className="ls-card-area">📍 {shop.area}</span>
+                <span className="ls-card-category">{shop.category}</span>
+              </div>
+              <div className="ls-card-arrow">→</div>
+            </div>
+          ))
+        ) : (
+          // Show empty state for gray pins with 0 shops
+          <div className="ls-empty-state">
+            <div className="ls-empty-icon">📍</div>
+            <h3 className="ls-empty-title">No Shops Yet in {locality}</h3>
+            <p className="ls-empty-text">
+              This locality doesn't have any shops registered yet.
+              <br />
+              Check back later or explore other areas!
+            </p>
+            <button 
+              className="ls-empty-back-btn"
+              onClick={goBack}
+            >
+              ← Back to Map
+            </button>
+          </div>
+        )}
       </div>
 
     </div>

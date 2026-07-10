@@ -16,7 +16,7 @@ export default function Item({ navigate, goBack, params, addToCart }) {
     <div className="item-root">
       <div className="item-header">
         <span className="item-back" onClick={goBack}>← </span>
-        <span className="item-wordmark">BATTE</span>
+        <span className="item-wordmark">SigraFind</span>
         <span className="item-home-icon" onClick={() => navigate('loading')}>🏠</span>
       </div>
 

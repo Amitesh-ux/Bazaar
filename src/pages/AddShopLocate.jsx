@@ -1,9 +1,47 @@
 import { useState, useCallback, useRef } from 'react';
 import { GoogleMap, OverlayView, Autocomplete } from '@react-google-maps/api';
-import { useGoogleMaps } from '../hooks/useGoogleMaps'; // <--- Add this line
+import { useGoogleMaps } from '../hooks/useGoogleMaps';
+import { LOCALITIES } from '../constants/localities';
 import './AddShopLocate.css';
 
 const CHICKPET_CENTER = { lat: 12.9699, lng: 77.5757 };
+
+// ADD THESE HELPER FUNCTIONS:
+function calculateDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371; // Earth's radius in km
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = 
+    Math.sin(dLat/2) * Math.sin(dLat/2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+    Math.sin(dLon/2) * Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R * c; // Distance in km
+}
+
+function findNearestLocality(lat, lng, thresholdKm = 0.5) {
+  let nearest = null;
+  let minDistance = Infinity;
+  
+  LOCALITIES.forEach(locality => {
+    const distance = calculateDistance(
+      lat, lng,
+      locality.position.lat, 
+      locality.position.lng
+    );
+    if (distance < minDistance) {
+      minDistance = distance;
+      nearest = { ...locality, distance };
+    }
+  });
+  
+  // Only return if within threshold (500m default)
+  if (nearest && nearest.distance <= thresholdKm) {
+    return nearest;
+  }
+  return null;
+}
+
 const LIBRARIES = ['places'];
 
 const MAP_STYLES = [
@@ -41,7 +79,7 @@ const CHICKPET_BOUNDS = {
  *
  * Calls onLocated({ name, address, position }) once a location is confirmed.
  */
-export default function AddShopLocate({ onLocated, onBack }) {
+export default function AddShopLocate({ onLocated, onBack, onCancel, isModal = false }) {
   const [mode, setMode] = useState('search'); // 'search' | 'manual'
   const [pin, setPin] = useState(null);       // { lat, lng }
   const [placeName, setPlaceName] = useState('');
@@ -73,12 +111,56 @@ export default function AddShopLocate({ onLocated, onBack }) {
     setPin({ lat: e.latLng.lat(), lng: e.latLng.lng() });
   }
 
+  // Helper to extract area and locality from full address
+  function extractLocationParts(address) {
+    if (!address) return { area: '', locality: '' };
+    const parts = address.split(',').map(s => s.trim());
+    
+    // Find the part that's NOT a city/state/country
+    const skipWords = ['Bengaluru', 'Bangalore', 'Karnataka', 'India'];
+    
+    // Start from the end and find the first part that isn't a skip word
+    let area = '';
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const part = parts[i];
+      const isSkip = skipWords.some(word => part.toLowerCase().includes(word.toLowerCase()));
+      if (!isSkip && part.length > 2) {
+        area = part;
+        break;
+      }
+    }
+    
+    // Locality is the first part (street/house number)
+    const locality = parts[0] || address;
+    
+    return { area: area || parts[parts.length - 2] || '', locality: locality };
+  }
+
   function handleConfirm() {
     if (!pin) return;
+  
+    // Use the place object from autocomplete if available
+    const place = autocompleteRef.current?.getPlace();
+    const shopName = place?.name || placeName;
+  
+    // Extract area and locality from address
+    const { area, locality } = extractLocationParts(placeAddress);
+  
+    // 🆕 AUTO-DETECT NEAREST LOCALITY
+    const nearestLocality = findNearestLocality(pin.lat, pin.lng);
+    
+    // Use detected locality if found, otherwise fallback to extracted area
+    const detectedArea = nearestLocality ? nearestLocality.area : area;
+    const detectedDistance = nearestLocality ? nearestLocality.distance : null;
+  
     onLocated({
-      name: placeName,
-      address: placeAddress,
+      shopName: shopName || '',
+      area: detectedArea || area || '',
+      locality: locality || '',
+      address: placeAddress || '',
       position: pin,
+      autoDetected: nearestLocality ? nearestLocality.area : null,
+      autoDetectedDistance: detectedDistance,
     });
   }
 
@@ -91,25 +173,21 @@ export default function AddShopLocate({ onLocated, onBack }) {
     <div className="asl-root">
       {/* Header */}
       <div className="asl-header">
-        {//<span
-          //className="asl-back"
-          //onClick={(e) => {
-          //e.preventDefault();
-          //console.log('👆 Arrow clicked (in AddShopLocate)');
-          //onBack();
-          //}}
-          //>←</span>
-        }
+        <span className="asl-back" onClick={onBack}>←</span>
         <span className="asl-wordmark">BATTE</span>
-        <span style={{ width: 24 }} />
+        <span className="asl-cancel" onClick={onCancel}>✕</span>
       </div>
 
-      <div className="asl-title">Find your shop</div>
-      <div className="asl-subtitle">
-        {mode === 'search'
-          ? 'Search for your shop to pin its location'
-          : 'Tap on the map to place your shop\'s pin'}
-      </div>
+      {!isModal && (
+        <>
+          <div className="asl-title">Find your shop</div>
+          <div className="asl-subtitle">
+            {mode === 'search'
+              ? 'Search for your shop to pin its location'
+              : 'Tap on the map to place your shop\'s pin'}
+          </div>
+        </>
+      )}
 
       {/* Search bar (only in search mode) */}
       {mode === 'search' && isLoaded && (
@@ -177,17 +255,27 @@ export default function AddShopLocate({ onLocated, onBack }) {
           </div>
         )}
 
-        {/* 🆕 NEW: Skip Location Button (Always visible) */}
-        <button
+        {/* 🆕 NEW: Skip Location Button (hidden in modal) */}
+        {!isModal && (
+          <button
           className="asl-skip-btn"
-          onClick={() => onLocated({
-            name: '',
-            address: 'Chickpet, Bengaluru', // Default fallback address
-            position: CHICKPET_CENTER        // Default fallback pin
-          })}
+          onClick={() => {
+            // Auto-detect nearest locality for Chickpet center
+            const nearestLocality = findNearestLocality(CHICKPET_CENTER.lat, CHICKPET_CENTER.lng);
+            onLocated({
+              shopName: '',
+              area: nearestLocality ? nearestLocality.area : 'Chickpet',
+              locality: 'Bengaluru',
+              address: 'Chickpet, Bengaluru',
+              position: CHICKPET_CENTER,
+              autoDetected: nearestLocality ? nearestLocality.area : null,
+              autoDetectedDistance: nearestLocality ? nearestLocality.distance : null
+            });
+          }}
         >
           Skip locating — I'll add details manually
         </button>
+        )}
 
       </div>
     </div>

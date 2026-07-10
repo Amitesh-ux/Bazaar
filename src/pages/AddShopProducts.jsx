@@ -3,7 +3,7 @@ import './AddShopProducts.css';
 
 const EMOJI_PALETTE = ['🛍️', '👗', '📚', '💎', '🍛', '✏️', '👠', '🧣', '🕶️', '🧸', '🎁', '🪡'];
 
-const AddShopProducts = ({ shopDraft, onNext, onBack }) => {
+const AddShopProducts = ({ shopDraft, onNext, onBack, onCancel }) => {
   const [products, setProducts] = useState([]);
   const [showEmojiPicker, setShowEmojiPicker] = useState(null); // index of product with open picker
 
@@ -49,6 +49,14 @@ const AddShopProducts = ({ shopDraft, onNext, onBack }) => {
 
   return (
     <div className="add-shop-products">
+
+      {/* Header */}
+      <div className="asp-header">
+        <span className="asp-back" onClick={onBack}>←</span>
+        <span className="asp-wordmark">SigraFind</span>
+        <span className="asp-cancel" onClick={onCancel}>✕</span>
+      </div>
+
       <h2 className="step-title">Add Products</h2>
       <p className="step-subtitle">Add products you sell (optional — you can skip)</p>
 

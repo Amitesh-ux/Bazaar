@@ -54,7 +54,7 @@ export default function Specifics({ navigate, params }) {
     <div className="spec-root">
       <div className="spec-header">
         <span className="spec-back" onClick={() => navigate('cities')}>←</span>
-        <span className="spec-wordmark">BATTE</span>
+        <span className="spec-wordmark">SigraFind</span>
         <span className="spec-home-icon" onClick={() => navigate('cities')}>🏠</span>
       </div>
 

@@ -1,6 +1,6 @@
 import './ShopInventory.css';
 
-export default function ShopInventory({ navigate, goBack, resetTo, params = {}, cart, shops = [] }) {
+export default function ShopInventory({ navigate, goBack, resetTo, params = {}, cart, shops = [], readOnly = false }) {
   const shop = shops.find(s => s.id === params.shopId) || null;
   const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
 
@@ -23,7 +23,7 @@ export default function ShopInventory({ navigate, goBack, resetTo, params = {}, 
       {/* ── Header ── */}
       <div className="si-header">
         <span className="si-back" onClick={goBack}>←</span>
-        <span className="si-wordmark">BATTE</span>
+        <span className="si-wordmark">SigraFind</span>
         <button className="si-cart-btn" onClick={() => navigate('cart')}>
           🛒{cartCount > 0 && <span className="si-cart-badge">{cartCount}</span>}
         </button>
@@ -48,8 +48,13 @@ export default function ShopInventory({ navigate, goBack, resetTo, params = {}, 
           return (
             <div
               key={product.id}
-              className={`si-card ${!product.stock ? 'si-card--oos' : ''}`}
-              onClick={() => navigate('productDetail', { productId: product.id, shopId: shop.id })}
+              className={`si-card ${product.stock === false ? 'si-card--oos' : ''}`}
+              onClick={() => {
+                if (!readOnly) {
+                  navigate('productDetail', { productId: product.id, shopId: shop.id });
+                }
+              }}
+              style={{ cursor: readOnly ? 'default' : 'pointer' }}
             >
               <div className="si-card-img">
                 <span className="si-card-emoji">{product.emoji}</span>
@@ -57,7 +62,7 @@ export default function ShopInventory({ navigate, goBack, resetTo, params = {}, 
               <div className="si-card-body">
                 <span className="si-card-name">{product.name}</span>
                 <span className="si-card-price">Rs {product.price.toLocaleString('en-IN')}</span>
-                {!product.stock && <span className="si-oos-badge">Out of Stock</span>}
+                {product.stock === false && <span className="si-oos-badge">Out of Stock</span>}
                 {inCart && (
                   <span className="si-in-cart">In cart ×{inCart.qty}</span>
                 )}

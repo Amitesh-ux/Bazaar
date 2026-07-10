@@ -28,11 +28,26 @@
   font-weight: 700;
   letter-spacing: 2px;
   color: #2C1A0E;
+  flex: 1;  /* Allows wordmark to center */
+  text-align: center;
+}
+
+/* Spacer to balance the header */
+.cs-header-spacer {
+  width: 70px;  /* Matches width of left side */
+  flex-shrink: 0;
 }
 
 .cs-home-icon {
   font-size: 18px;
   cursor: pointer;
+}
+
+.cs-header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 0 0 auto;  /* Prevents shrinking */
 }
 
 .cs-toolbar {
@@ -264,4 +279,167 @@
   line-height: 1.6;
   max-width: 260px;
   margin-bottom: 8px;
+}
+
+/* ── Shop Selector Modal ── */
+.cs-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(44, 26, 14, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: cs-fade-in 0.2s ease-out;
+}
+
+@keyframes cs-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cs-scale-in {
+  from { 
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to { 
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.cs-modal {
+  background: #fff;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 90%;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  animation: cs-scale-in 0.25s ease-out;
+  box-shadow: 0 8px 40px rgba(44, 26, 14, 0.2);
+  overflow: hidden;
+}
+
+.cs-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid #EDD96A;
+  flex-shrink: 0;
+}
+
+.cs-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2C1A0E;
+}
+
+.cs-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px 16px;
+}
+
+.cs-shop-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px;
+  border-bottom: 1px solid #f5f0eb;
+  border-radius: 8px;
+  margin-bottom: 2px;
+}
+
+.cs-shop-option:active {
+  background: #F5E6A3;
+}
+
+.cs-shop-option--no-phone {
+  opacity: 0.6;
+  cursor: default !important;
+}
+
+.cs-shop-option--no-phone:active {
+  background: transparent !important;
+}
+
+.cs-shop-option-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cs-shop-option-emoji {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.cs-shop-option-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cs-shop-option-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2C1A0E;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-shop-option-details {
+  font-size: 12px;
+  color: #7B6040;
+  margin-top: 2px;
+}
+
+.cs-shop-option-right {
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.cs-shop-option-action {
+  font-size: 18px;
+  color: #B5294A;
+  font-weight: 700;
+}
+
+.cs-shop-option-no-phone {
+  font-size: 11px;
+  color: #7B6040;
+  background: #EDD96A;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.cs-modal-footer {
+  padding: 12px 16px 16px;
+  border-top: 1px solid #EDD96A;
+  flex-shrink: 0;
+}
+
+.cs-modal-cancel {
+  width: 100%;
+  background: #EDD96A;
+  color: #2C1A0E;
+  border: none;
+  border-radius: 20px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.cs-modal-cancel:active {
+  background: #d4bf4a;
 }

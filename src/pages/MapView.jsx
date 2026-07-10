@@ -80,13 +80,13 @@ export default function MapView({ navigate, mode }) {
       {/* ── Header ── */}
       {isFindMe ? (
         <div className="mv-header-batte">
-          <span className="mv-batte-wordmark">BATTE</span>
+          <span className="mv-batte-wordmark">SigraFind</span>
           <span className="mv-batte-home" onClick={() => navigate('loading')}>🏠</span>
         </div>
       ) : (
           <>
             <div className="mv-header-batte">
-              <span className="mv-batte-wordmark">BATTE</span>
+              <span className="mv-batte-wordmark">SigraFind</span>
               <span className="mv-batte-home" onClick={() => navigate('loading')}>🏠</span>
             </div>
           </>

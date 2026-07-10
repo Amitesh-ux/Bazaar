@@ -1,29 +1,22 @@
+// Localities.jsx
 import { useState } from 'react';
 import './Localities.css';
-
-const allShops = [
-  { id: 1, name: 'Sudarshan Family Store', category: 'Sarees',    area: 'BVK Iyengar Rd', locality: 'Chickpet',     open: true  },
-  { id: 2, name: 'Balepet Bangles',        category: 'Bangles',   area: 'Balepet',         locality: 'Balepet',      open: true  },
-  { id: 3, name: 'Avenue Road Books',      category: 'Books',     area: 'Avenue Rd',       locality: 'Cubbonpet',    open: false },
-  { id: 4, name: 'Raja Jewellers',         category: 'Jewellery', area: 'Nagarathpete',    locality: 'Nagarathpete', open: true  },
-  { id: 5, name: 'Thindi Beedi Snacks',    category: 'Food',      area: 'Nagarathpete',    locality: 'Nagarathpete', open: true  },
-  { id: 6, name: 'Chickpet Silk House',    category: 'Sarees',    area: 'Chickpet Main',   locality: 'Chickpet',     open: true  },
-  { id: 7, name: 'Sulthanpete Stationery', category: 'Books',     area: 'Sultanpete',      locality: 'Sultanpete',   open: false },
-];
+import shops from './shops';  // Import the real data
 
 export default function Localities({ navigate, params }) {
   const { locality = 'Chickpet' } = params || {};
   const [query, setQuery] = useState('');
 
-  const shops = allShops.filter(s =>
-    s.locality === locality &&
+  // Filter shops by area (locality) and search query
+  const filteredShops = shops.filter(s =>
+    s.area === locality &&
     s.name.toLowerCase().includes(query.toLowerCase())
   );
 
   return (
     <div className="loc-root">
       <div className="loc-header">
-        <span className="loc-wordmark">BATTE</span>
+        <span className="loc-wordmark">SigraFind</span>
         <span className="loc-home-icon" onClick={() => navigate('loading')}>🏠</span>
       </div>
 
@@ -41,10 +34,10 @@ export default function Localities({ navigate, params }) {
       </div>
 
       <div className="loc-list">
-        {shops.length === 0 && (
+        {filteredShops.length === 0 && (
           <p className="loc-empty">No shops found in {locality}.</p>
         )}
-        {shops.map(shop => (
+        {filteredShops.map(shop => (
           <div
             key={shop.id}
             className="loc-card"

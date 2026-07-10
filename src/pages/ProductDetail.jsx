@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './ProductDetail.css';
 
-export default function ProductDetail({ navigate, goBack, cart, addToCart, params, shops = [] }) {
+export default function ProductDetail({ navigate, goBack, cart, addToCart, params, shops = [], readOnly = false }) {
   const shop = shops.find(s => s.id === params.shopId) || null;
   const product = shop?.products.find(p => p.id === params.productId) || null;
   const [qty, setQty] = useState(1);
@@ -11,7 +11,11 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
   const cartCount = cart?.reduce((s, i) => s + i.qty, 0) ?? 0;
 
   function handleAddToCart() {
-    for (let i = 0; i < qty; i++) addToCart({ ...product, shopName: shop.name });
+    for (let i = 0; i < qty; i++) addToCart({ 
+      ...product, 
+      shopName: shop.name,
+      shopPhone: shop.phone  // ← Store phone number with cart item
+    });
     navigate('cart');
   }
 
@@ -52,7 +56,12 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
 
         {/* Shop + badge */}
         <div className="pd-shop-row">
-          <span className="pd-shop-link" onClick={goBack}>🏪 {shop.name}</span>
+          <span
+            className="pd-shop-link"
+            onClick={() => readOnly ? navigate('vendorShopView', { shopId: shop.id }) : goBack()}
+          >
+            🏪 {shop.name}
+          </span>
           <span className={`pd-badge ${shop.open ? 'pd-badge-open' : 'pd-badge-closed'}`}>
             {shop.open ? 'Open' : 'Closed'}
           </span>
@@ -72,7 +81,7 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
             ))}
 
           {/* Qty */}
-          {shop.open && product.stock !== false && (
+          {!readOnly && shop.open && product.stock !== false && (
             <>
               <div className="pd-divider" />
               <div className="pd-qty-row">
@@ -92,13 +101,25 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
 
         {/* CTAs */}
         <div className="pd-cta">
-          {shop.open ? (
+          {readOnly ? (
+            // In read-only mode, just show product info with no actions
+            <div className="pd-readonly-msg" style={{
+              padding: '12px',
+              background: '#f5f0eb',
+              borderRadius: '8px',
+              color: '#5D4037',
+              textAlign: 'center',
+              fontSize: '14px'
+            }}>
+              👀 Viewing product details
+            </div>
+          ) : shop.open ? (
             <>
-              <button className="pd-btn-secondary" onClick={handleAddToCart}>
-                Add to Cart
-              </button>
               <button className="pd-btn-primary" onClick={handleWhatsApp}>
                 WhatsApp to Buy
+              </button>
+              <button className="pd-btn-secondary" onClick={handleAddToCart}>
+                Add to Cart
               </button>
             </>
           ) : (

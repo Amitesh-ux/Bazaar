@@ -41,3 +41,16 @@
     max-width: 360px;
     padding: 0 16px;
   }
+
+  .asl-cancel {
+    font-size: 20px;
+    cursor: pointer;
+    color: #B5294A;
+    width: 24px;
+    text-align: right;
+    font-weight: bold;
+  }
+  
+  .asl-cancel:hover {
+    opacity: 0.7;
+  }
