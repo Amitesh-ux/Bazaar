@@ -45,6 +45,7 @@ export default function VendorPanel({
   
   const [products, setProducts] = useState(shop?.products || []);
 
+  /*
   function checkDuplicateShop(name, area, excludeId = null) {
     return shops.find(s => 
       s.name.toLowerCase() === name.trim().toLowerCase() && 
@@ -52,8 +53,9 @@ export default function VendorPanel({
       s.id !== excludeId // Exclude current shop when editing
     );
   }
+  */
 
-  const [tempLocation, setTempLocation] = useState(null);
+  // const [tempLocation, setTempLocation] = useState(null);
 
   // Helper function to format time for display
   function formatTimeForDisplay(timeStr) {
@@ -354,7 +356,7 @@ function VendorProductDetail({ product, setProducts, vpBack, readOnly = false, s
       {/* Header */}
       <div className="vp-header">
         <span className="vp-back" onClick={vpBack}>←</span>
-        <span className="vp-wordmark">SigraFind</span>
+        {/*<span className="vp-wordmark">SigraFind</span>*/}
         <span style={{ width: 24 }} />
       </div>
 
@@ -575,7 +577,7 @@ function VendorProducts({ products, setProducts, vpNavigate, vpBack }) {
       {/* Header */}
       <div className="vp-header">
         <span className="vp-back" onClick={vpBack}>←</span>
-        <span className="vp-wordmark">SigraFind</span>
+        {/*<span className="vp-wordmark">SigraFind</span>*/}
         <span style={{ width: 24 }} />
       </div>
 
@@ -739,6 +741,8 @@ function VendorHome({
 }) {
 
   const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
+  const [searchQuery, setSearchQuery] = useState('');
+  // const [readOnlySearchQuery, setReadOnlySearchQuery] = useState('');
 
   // Helper to determine if we're in edit mode
   const inEditMode = isNewShop || isEditing;
@@ -750,73 +754,35 @@ function VendorHome({
 
       {/* Header */}
       <div className="vp-header">
-        {/* Back button - only show when readOnly */}
-        {readOnly && (
-          <span
-            className="vp-back"
-            onClick={goBack}
-            style={{
-              fontSize: '24px',
-              cursor: 'pointer',
-              padding: '4px 8px',
-              color: '#5D4037',
-              fontWeight: 'bold'
-            }}
-          >
-            ←
-          </span>
+        <div className="vp-header-left">
+          {readOnly && (
+            <>
+              <span className="vp-back" onClick={goBack}>←</span>
+              <span
+                className="vp-home-icon"
+                onClick={() => navigate('findme')}
+                title="Go to Map"
+              >
+                🏠
+              </span>
+            </>
+          )}
+        </div>
+
+        {!readOnly && !isNewShop && (
+          <span className="vp-wordmark">SigraFind</span>
         )}
 
-        <span className="vp-wordmark">SigraFind</span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-
-          <button
-            className={`vp-open-toggle ${inEditMode ? editIsOpen ? 'vp-open-toggle--open' : 'vp-open-toggle--closed' : isOpen ? 'vp-open-toggle--open' : 'vp-open-toggle--closed'}`}
-            onClick={inEditMode ? () => setEditIsOpen(!editIsOpen) : toggleOpen}
-            disabled={readOnly}  // ← ADD THIS
-            style={{
-              opacity: readOnly ? 0.7 : 1,
-              cursor: readOnly ? 'default' : 'pointer'
-            }}
-          >
-            <span className="vp-open-dot" />
-            {inEditMode ? (editIsOpen ? 'Open' : 'Closed') : (isOpen ? 'Open' : 'Closed')}
-          </button>
-
+        <div className="vp-header-right">
           {readOnly && (
-            <button
-              className="vp-cart-btn"
-              onClick={() => navigate('cart')}
-              style={{
-                position: 'relative',
-                background: 'none',
-                border: 'none',
-                fontSize: '24px',
-                cursor: 'pointer',
-                padding: '4px 8px'
-              }}
-            >
-              🛒
-              {cartCount > 0 && (
-                <span style={{
-                  position: 'absolute',
-                  top: '-2px',
-                  right: '-2px',
-                  background: '#e74c3c',
-                  color: 'white',
-                  borderRadius: '50%',
-                  fontSize: '11px',
-                  padding: '2px 6px',
-                  minWidth: '18px',
-                  textAlign: 'center'
-                }}>
-                  {cartCount}
-                </span>
-              )}
-            </button>
+            <>
+              <button className="vp-categories-btn" onClick={() => navigate('categories')}>⊞</button>
+              <button className="vp-cart-btn" onClick={() => navigate('cart')}>
+                🛒 <span className="vp-cart-badge">{cartCount}</span>
+              </button>
+            </>
           )}
 
-          { }
           {!readOnly && !isNewShop && !isEditing && (
             <button
               className="vp-edit-btn"
@@ -827,18 +793,58 @@ function VendorHome({
             </button>
           )}
 
-          {/* 🛍️ Products button - HIDE in read-only mode */}
           {!readOnly && (
             <button className="vp-products-icon-btn" onClick={() => vpNavigate('products')}>🛍️</button>
           )}
         </div>
       </div>
 
-      {/* Edit mode indicator */}
       {!readOnly && isEditing && (
         <div className="vp-edit-banner">
           🔧 Editing Mode — Make your changes and click Save below
         </div>
+      )}
+
+      {/* ── Search Bar (read-only mode) ── */}
+      {readOnly && (
+        <form
+          className="vp-search-wrap"
+          style={{ margin: '12px 16px 0' }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            // Search functionality already handled by the input's onChange
+          }}
+        >
+          <span className="vp-search-icon">🔍</span>
+          <input
+            className="vp-search-input"
+            placeholder={`Search product or locality...`}
+            value={searchQuery || ''}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          {searchQuery && (
+            <button
+              type="submit"
+              className="vp-search-go"
+              style={{
+                background: '#B5294A',
+                color: '#fff',
+                border: 'none',
+                borderRadius: '50%',
+                width: '28px',
+                height: '28px',
+                fontSize: '14px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}
+            >
+              →
+            </button>
+          )}
+        </form>
       )}
 
       {/* Shop identity block */}
@@ -885,18 +891,47 @@ function VendorHome({
 
         {/* Info below banner */}
         <div className="vp-identity-info-block">
-          <div className="vp-identity-name">
-            {inEditMode ? (
-              <input
-                className="vp-input"
-                placeholder="Shop Name"
-                value={editShopName}
-                onChange={(e) => setEditShopName(e.target.value)}
-                style={{ width: '100%', fontSize: '20px', fontWeight: 'bold' }}
-              />
-            ) : (
-              shop?.name
-            )}
+          <div className="vp-identity-name-row">
+            <div className="vp-identity-name">
+              {inEditMode ? (
+                <input
+                  className="vp-input"
+                  placeholder="Shop Name"
+                  value={editShopName}
+                  onChange={(e) => setEditShopName(e.target.value)}
+                  style={{ width: '100%', fontSize: '20px', fontWeight: 'bold' }}
+                />
+              ) : (
+                shop?.name
+              )}
+            </div>
+
+            {/* Open/Closed toggle - next to shop name */}
+            <button
+              className={`vp-open-toggle ${inEditMode ? editIsOpen ? 'vp-open-toggle--open' : 'vp-open-toggle--closed' : isOpen ? 'vp-open-toggle--open' : 'vp-open-toggle--closed'}`}
+              onClick={inEditMode ? () => setEditIsOpen(!editIsOpen) : toggleOpen}
+              disabled={readOnly}
+              style={{
+                opacity: readOnly ? 0.7 : 1,
+                cursor: readOnly ? 'default' : 'pointer',
+                flexShrink: 0,
+                padding: '4px 12px',
+                fontSize: '12px',
+                border: 'none',
+                borderRadius: '20px',
+                fontWeight: '700',
+                fontFamily: 'DM Sans, sans-serif',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                whiteSpace: 'nowrap',
+                background: inEditMode ? (editIsOpen ? '#D4EDDD' : '#FCE8E8') : (isOpen ? '#D4EDDD' : '#FCE8E8'),
+                color: inEditMode ? (editIsOpen ? '#1A7A5E' : '#A32D2D') : (isOpen ? '#1A7A5E' : '#A32D2D')
+              }}
+            >
+              <span className="vp-open-dot" />
+              {inEditMode ? (editIsOpen ? 'Open' : 'Closed') : (isOpen ? 'Open' : 'Closed')}
+            </button>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

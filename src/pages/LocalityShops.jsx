@@ -2,7 +2,7 @@
 import { useState, useCallback } from 'react';
 import { GoogleMap, OverlayView } from '@react-google-maps/api';
 import { useGoogleMaps } from '../hooks/useGoogleMaps';
-import { LOCALITIES } from '../constants/localities'; // NEW: Import localities
+import { LOCALITIES } from '../constants/localities';
 import './LocalityShops.css';
 
 const MAP_STYLES = [
@@ -29,7 +29,6 @@ const SORT_OPTIONS = ['Nearest', 'Open Now', 'A–Z'];
 
 function centroid(shops) {
   if (shops.length === 0) {
-    // Return default center if no shops
     return { lat: 12.9699, lng: 77.5757 };
   }
   const lat = shops.reduce((s, sh) => s + sh.position.lat, 0) / shops.length;
@@ -39,15 +38,11 @@ function centroid(shops) {
 
 export default function LocalityShops({ navigate, goBack, params = {}, cart, shops = [] }) {
   const locality = params.locality || '';
+  const [searchQuery, setSearchQuery] = useState(''); // ADD THIS
   
-  // Find locality info from constants
   const localityInfo = LOCALITIES.find(l => l.area === locality);
-  
-  // Filter shops for this locality
   const localityShops = shops.filter(s => s.area.toLowerCase() === locality.toLowerCase());
   const hasShops = localityShops.length > 0;
-  
-  // Center: use shop centroid if shops exist, otherwise use predefined position
   const center = hasShops ? centroid(localityShops) : localityInfo?.position || { lat: 12.9699, lng: 77.5757 };
   
   const cartCount = cart.reduce((sum, i) => sum + i.qty, 0);
@@ -59,7 +54,7 @@ export default function LocalityShops({ navigate, goBack, params = {}, cart, sho
   const sorted = [...localityShops].sort((a, b) => {
     if (activeSort === 'Open Now') return (b.open ? 1 : 0) - (a.open ? 1 : 0);
     if (activeSort === 'A–Z')     return a.name.localeCompare(b.name);
-    return (b.open ? 1 : 0) - (a.open ? 1 : 0); // Nearest = open first
+    return (b.open ? 1 : 0) - (a.open ? 1 : 0);
   });
 
   const { isLoaded, loadError } = useGoogleMaps();
@@ -72,12 +67,43 @@ export default function LocalityShops({ navigate, goBack, params = {}, cart, sho
 
       {/* ── Header ── */}
       <div className="ls-header">
-        <span className="ls-back" onClick={goBack}>←</span>
-        <span className="ls-wordmark">SigraFind</span>
-        <button className="ls-cart-btn" onClick={() => navigate('cart')}>
-          🛒{cartCount > 0 && <span className="ls-cart-badge">{cartCount}</span>}
-        </button>
+        <div className="ls-header-left">
+          <span className="ls-back" onClick={goBack}>←</span>
+          <span
+            className="ls-home-icon"
+            onClick={() => navigate('findme')}
+            title="Go to Map"
+          >
+            🏠
+          </span>
+        </div>
+        <div className="ls-header-right">
+          <button className="ls-categories-btn" onClick={() => navigate('categories')}>⊞</button>
+          <button className="ls-cart-btn" onClick={() => navigate('cart')}>
+            🛒 <span className="ls-cart-badge">{cartCount}</span>
+          </button>
+        </div>
       </div>
+
+      {/* ── Search Bar (NOT absolute, just a normal bar) ── */}
+      <form className="ls-search-bar" onSubmit={(e) => {
+        e.preventDefault();
+        const query = searchQuery.trim();
+        if (!query) return;
+        navigate('productShops', { query: query });
+      }}>
+        <span className="ls-search-icon">🔍</span>
+        <input
+          className="ls-search-input"
+          type="text"
+          placeholder={`Search product or locality...`}
+          value={searchQuery}
+          onChange={e => setSearchQuery(e.target.value)}
+        />
+        {searchQuery && (
+          <button type="submit" className="ls-search-go">→</button>
+        )}
+      </form>
 
       {/* ── Locality title bar ── */}
       <div className="ls-top">
@@ -159,7 +185,6 @@ export default function LocalityShops({ navigate, goBack, params = {}, cart, sho
       {/* ── Shop list OR Empty state ── */}
       <div className="ls-list">
         {hasShops ? (
-          // Show shops if they exist
           sorted.map(shop => (
             <div key={shop.id} className="ls-card" onClick={() => navigate('vendorShopView', { shopId: shop.id })}>
               <div className="ls-card-left">{shop.emoji}</div>
@@ -177,7 +202,6 @@ export default function LocalityShops({ navigate, goBack, params = {}, cart, sho
             </div>
           ))
         ) : (
-          // Show empty state for gray pins with 0 shops
           <div className="ls-empty-state">
             <div className="ls-empty-icon">📍</div>
             <h3 className="ls-empty-title">No Shops Yet in {locality}</h3>

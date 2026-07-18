@@ -29,11 +29,40 @@
   flex-shrink: 0;
 }
 
+.vp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 0 0 auto;
+}
+
+.vp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.vp-back {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2C1A0E;
+  cursor: pointer;
+}
+
+.vp-home-icon {
+  font-size: 18px;
+  cursor: pointer;
+  color: #2C1A0E;
+}
+
 .vp-wordmark {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 2px;
   color: #2C1A0E;
+  flex: 1;
+  text-align: center;
 }
 
 /* Open/Closed pill toggle */
@@ -61,6 +90,42 @@
 }
 .vp-open-toggle--open   .vp-open-dot { background: #1A7A5E; }
 .vp-open-toggle--closed .vp-open-dot { background: #A32D2D; }
+
+.vp-categories-btn {
+  font-size: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #2C1A0E;
+  padding: 0 4px;
+}
+
+.vp-cart-btn {
+  background: #B5294A;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.vp-cart-badge {
+  background: #fff;
+  color: #B5294A;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 /* ── Shop Identity Block ── */
 .vp-identity {
@@ -126,10 +191,28 @@
 .vp-identity-info-block .vp-identity-rating { margin-bottom: 2px; }
 
 .vp-identity-name {
+  flex: 1;
   font-size: 15px;
   font-weight: 800;
   color: #2C1A0E;
   line-height: 1.2;
+  min-width: 0;
+}
+
+.vp-identity-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.vp-open-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
 }
 
 .vp-identity-area {
@@ -294,12 +377,20 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #EDD96A;
+  background: #fff;
   border: 1.5px solid #c9a84c;
   border-radius: 20px;
-  padding: 9px 14px;
-  margin: 12px 16px 0;
+  padding: 8px 16px;
+  margin: 10px 16px 10px;
   flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ── Read-only mode search bar ── */
+.vp-search-readonly {
+  background: #fff;
+  margin: 10px 16px 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .vp-search-icon { font-size: 14px; }
@@ -733,6 +824,7 @@
   padding: 4px;
   gap: 2px;
   flex-shrink: 0;
+  margin-top: 16px;
 }
 
 .vp-map-btn:hover {

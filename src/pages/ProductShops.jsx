@@ -45,13 +45,24 @@ export default function ProductShops({ navigate, goBack, resetTo, params = {}, c
   return (
     <div className="ps-root">
 
-      {/* ── Header ── */}
+      {/* Header */}
       <div className="ps-header">
-        <span className="ps-back" onClick={goBack}>←</span>
-        <span className="ps-wordmark">SigraFind</span>
-        <button className="ps-cart-btn" onClick={() => navigate('cart')}>
-          🛒{cartCount > 0 && <span className="ps-cart-badge">{cartCount}</span>}
-        </button>
+        <div className="ps-header-left">
+          <span className="ps-back" onClick={goBack}>←</span>
+          <span
+            className="ps-home-icon"
+            onClick={() => navigate('findme')}
+            title="Go to Map"
+          >
+            🏠
+          </span>
+        </div>
+        <div className="ps-header-right">
+          <button className="ps-categories-btn" onClick={() => navigate('categories')}>⊞</button>
+          <button className="ps-cart-btn" onClick={() => navigate('cart')}>
+            🛒 <span className="ps-cart-badge">{cartCount}</span>
+          </button>
+        </div>
       </div>
 
       {/* ── Title + search ── */}
@@ -81,7 +92,7 @@ export default function ProductShops({ navigate, goBack, resetTo, params = {}, c
           <div
             key={shop.id}
             className="ps-card"
-            onClick={() => navigate('shopInventory', { shopId: shop.id })}
+            onClick={() => navigate('vendorShopView', { shopId: shop.id })}
           >
             <div className="ps-card-left">
               <span className="ps-card-emoji">{shop.emoji}</span>

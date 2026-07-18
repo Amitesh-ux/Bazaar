@@ -5,6 +5,7 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
   const shop = shops.find(s => s.id === params.shopId) || null;
   const product = shop?.products.find(p => p.id === params.productId) || null;
   const [qty, setQty] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');
 
   if (!shop || !product) return null;
 
@@ -31,29 +32,72 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
 
   return (
     <div className="pd-root">
-
+  
+      {/* ── Header ── */}
+      <div className="pd-header">
+        <div className="pd-header-left">
+          <span className="pd-back" onClick={goBack}>←</span>
+          <span
+            className="pd-home-icon"
+            onClick={() => navigate('findme')}
+            title="Go to Map"
+          >
+            🏠
+          </span>
+        </div>
+        <div className="pd-header-right">
+          <button className="pd-categories-btn" onClick={() => navigate('categories')}>⊞</button>
+          <button className="pd-cart-btn" onClick={() => navigate('cart')}>
+            🛒 <span className="pd-cart-badge">{cartCount}</span>
+          </button>
+        </div>
+      </div>
+  
+      {/* ── Search Bar ── */}
+      <form 
+        className="pd-search-wrap" 
+        onSubmit={(e) => {
+          e.preventDefault();
+          const query = searchQuery.trim();
+          if (!query) return;
+          navigate('productShops', { query: query });
+        }}
+      >
+        <span className="pd-search-icon">🔍</span>
+        <input
+          className="pd-search-input"
+          placeholder={`Search products...`}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+        {searchQuery && (
+          <button 
+            type="submit" 
+            className="pd-search-go"
+          >
+            →
+          </button>
+        )}
+      </form>
+  
       {/* ── Hero (top half) ── */}
       <div className="pd-hero">
         <span className="pd-hero-emoji">{product.emoji}</span>
-
-        {/* Floating back */}
-        <button className="pd-float-back" onClick={goBack}>←</button>
-
-        {/* Floating Maps */}
+        {/* Floating Maps button only */}
         <button className="pd-float-maps" onClick={handleGoogleMaps}>
           ➤
         </button>
       </div>
-
+  
       {/* ── Bottom sheet ── */}
       <div className="pd-sheet">
-
+  
         {/* Name + price row */}
         <div className="pd-name-row">
           <span className="pd-product-name">{product.name}</span>
           <span className="pd-price">Rs {product.price.toLocaleString('en-IN')}</span>
         </div>
-
+  
         {/* Shop + badge */}
         <div className="pd-shop-row">
           <span
@@ -66,9 +110,9 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
             {shop.open ? 'Open' : 'Closed'}
           </span>
         </div>
-
+  
         <div className="pd-divider" />
-
+  
         {/* Meta fields */}
         <div className="pd-meta-scroll">
           {[['Size', product.size], ['Material', product.material], ['Colors', product.colors], ['Description', product.description]]
@@ -79,7 +123,7 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
                 <span className="pd-meta-value">{val}</span>
               </div>
             ))}
-
+  
           {/* Qty */}
           {!readOnly && shop.open && product.stock !== false && (
             <>
@@ -98,7 +142,7 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
             </>
           )}
         </div>
-
+  
         {/* CTAs */}
         <div className="pd-cta">
           {readOnly ? (
@@ -109,7 +153,8 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
               borderRadius: '8px',
               color: '#5D4037',
               textAlign: 'center',
-              fontSize: '14px'
+              fontSize: '14px',
+              width: '100%'
             }}>
               👀 Viewing product details
             </div>
@@ -126,7 +171,7 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
             <div className="pd-closed-msg">This shop is currently closed</div>
           )}
         </div>
-
+  
       </div>
     </div>
   );

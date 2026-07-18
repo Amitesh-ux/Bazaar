@@ -107,14 +107,14 @@ export default function FindMe({ navigate, goBack, resetTo, cart, shops = [], us
       <div className="fm-header">
         <span className="fm-wordmark">SigraFind</span>
         <div className="fm-header-right">
+          <button className="fm-categories-btn" onClick={() => navigate('categories')}>⊞</button>
           <button className="fm-cart-btn" onClick={() => navigate('cart')}>
             🛒 <span className="fm-cart-badge">{cartCount}</span>
           </button>
-          <button className="fm-categories-btn" onClick={() => navigate('categories')}>⊞</button>
         </div>
       </div>
 
-      {/* ── Search bar ── */}
+      { }
       <form className="fm-search-bar" onSubmit={handleSearch}>
         <span className="fm-search-icon">📍</span>
         <input

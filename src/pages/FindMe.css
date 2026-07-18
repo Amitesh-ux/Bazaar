@@ -67,7 +67,7 @@
   align-items: center;
   background: #fff;
   position: absolute;
-  top: 58px; /* clears the header */
+  top: 58px;
   left: 12px;
   right: 12px;
   border-radius: 20px;

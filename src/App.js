@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Loading from './pages/Loading';
 import FindMe from './pages/FindMe';
 import ProductShops from './pages/ProductShops';
-import ShopInventory from './pages/ShopInventory';
+// import ShopInventory from './pages/ShopInventory';
 import ProductDetail from './pages/ProductDetail';
 import VendorPanel from './pages/VendorPanel';
 import shopsData from './data/shops';
@@ -17,8 +17,6 @@ import AddShop from './pages/AddShop';
 // import Home from './pages/Home';
 // import MapView from './pages/MapView';
 // import ShopDetail from './pages/ShopDetail';
-// import Cities from './pages/Cities';
-// import Specifics from './pages/Specifics';
 // import Localities from './pages/Localities';
 import LocalityShops from './pages/LocalityShops';
 // import Products from './pages/Products';
@@ -201,7 +199,7 @@ function App() {
       case 'loading': return <Loading       {...navProps} />;
       case 'findme': return <FindMe        {...navProps} />;
       case 'productShops': return <ProductShops  {...navProps} params={params} />;
-      case 'shopInventory': return <ShopInventory {...navProps} params={params} />;
+      // case 'shopInventory': return <ShopInventory {...navProps} params={params} />;
       case 'productDetail': return <ProductDetail {...navProps} params={params} />;
       // case 'categories':    return <Categories    {...navProps} />;
       case 'cart':          return <CartScreen    {...navProps} />;
@@ -211,8 +209,6 @@ function App() {
       // case 'home':          return <Home          {...navProps} />;
       // case 'map':           return <MapView       {...navProps} />;
       // case 'shopDetail':    return <ShopDetail    {...navProps} params={params} />;
-      // case 'cities':        return <Cities        {...navProps} />;
-      // case 'specifics':     return <Specifics     {...navProps} params={params} />;
       // case 'localities':    return <Localities    {...navProps} params={params} />;
       case 'localityShops': return <LocalityShops {...navProps} params={params} />;
       
@@ -237,6 +233,12 @@ function App() {
           goBack();
           return null;
         }
+
+        if (vpScreen !== 'home') {
+          setVpScreen('home');
+          setVpParams({});
+        }
+
         // Reuse VendorPanel but with readOnly mode
         return (
           <VendorPanel

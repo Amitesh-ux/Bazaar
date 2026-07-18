@@ -8,23 +8,33 @@
     overflow: hidden;
     font-family: 'DM Sans', sans-serif;
   }
+    /* ── Header ── */
+    .ps-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      background: #EDD96A;
+      flex-shrink: 0;
+    }
   
-  /* ── Header ── */
-  .ps-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #EDD96A;
-    padding: 14px 16px 10px;
-    border-bottom: 1px solid #c9a84c;
-    flex-shrink: 0;
+    .ps-header-left {
+      display: flex;
+      align-items: center;
+    gap: 20px;
+    flex: 0 0 auto;
   }
   
   .ps-back {
     font-size: 18px;
-    cursor: pointer;
+    font-weight: 600;
     color: #2C1A0E;
-    padding: 2px 6px;
+    cursor: pointer;
+  }
+  
+  .ps-home-icon {
+    font-size: 18px;
+    cursor: pointer;
   }
   
   .ps-wordmark {
@@ -33,27 +43,44 @@
     letter-spacing: 2px;
     color: #2C1A0E;
   }
+
+  .ps-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
   
-  .ps-cart-btn {
+  .ps-categories-btn {
+    font-size: 18px;
     background: none;
     border: none;
-    font-size: 18px;
     cursor: pointer;
-    position: relative;
-    padding: 2px 4px;
+    color: #2C1A0E;
+    padding: 0 4px;
+  }
+  
+  .ps-cart-btn {
+    background: #B5294A;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'DM Sans', sans-serif;
   }
   
   .ps-cart-badge {
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    background: #B5294A;
-    color: #fff;
+    background: #fff;
+    color: #B5294A;
     border-radius: 50%;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
