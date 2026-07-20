@@ -7,11 +7,13 @@ import ProductDetail from './pages/ProductDetail';
 import VendorPanel from './pages/VendorPanel';
 import shopsData from './data/shops';
 import CustomerShopView from './pages/CustomerShopView';
+import Profile from './pages/Profile'
 
 // import Categories from './pages/Categories';
 import CartScreen from './pages/CartScreen';
 // import Orders from './pages/Orders';
-import AddShop from './pages/AddShop';
+// import AddShop from './pages/AddShop';
+
 
 // ── Parked screens (not in current flow) ──
 // import Home from './pages/Home';
@@ -31,6 +33,8 @@ function App() {
 
   const [vpScreen, setVpScreen] = useState('home');
   const [vpParams, setVpParams] = useState({});
+
+  
 
   function navigate(name, params = {}) {
     setStack(prev => [...prev, { name, params }]);
@@ -146,8 +150,10 @@ function App() {
 
   // User state for unified experience
   const [user, setUser] = useState({
+    name: 'Rajesh Kumar',
+    email: 'rajesh@email.com',
     isShopOwner: false,
-    shopId: null,  // Will be set when they select a shop
+    shopId: null,
     phone: '+91 98765 43210'
   });
 
@@ -197,6 +203,41 @@ function App() {
       // case 'item':          return <Item          {...navProps} params={params} />;
 
       case 'vendorShopView':
+        // Check if this is a new shop creation
+        if (params.isNew) {
+          return (
+            <VendorPanel
+              isNewShop={true}
+              onComplete={(newShop) => {
+                const created = addShop(newShop);
+                setVendorShopId(created.id);
+                // Update user to be shop owner
+                updateUser({
+                  isShopOwner: true,
+                  shopId: created.id
+                });
+                // Reset VP screen
+                setVpScreen('home');
+                setVpParams({});
+                // Navigate back to profile
+                resetTo('profile');
+              }}
+              shops={shops}
+              updateShopProducts={updateShopProducts}
+              updateShop={updateShop}
+              vpScreen={vpScreen}
+              setVpScreen={setVpScreen}
+              vpParams={vpParams}
+              setVpParams={setVpParams}
+              vendorShopId={null}
+              deleteShop={deleteShop}
+              navigate={navigate}
+              goBack={goBack}
+            />
+          );
+        }
+
+        // Existing shop view
         const vendorShop = shops.find(s => s.id === params.shopId);
         if (!vendorShop) {
           goBack();
@@ -208,7 +249,6 @@ function App() {
           setVpParams({});
         }
 
-        // Reuse VendorPanel but with readOnly mode
         return (
           <VendorPanel
             isNewShop={false}
@@ -220,7 +260,7 @@ function App() {
             setVpScreen={setVpScreen}
             vpParams={vpParams}
             setVpParams={setVpParams}
-            readOnly={user.shopId !== params.shopId}  // Only editable if it's YOUR shop
+            readOnly={user.shopId !== params.shopId}
             navigate={navigate}
             goBack={goBack}
             deleteShop={deleteShop}

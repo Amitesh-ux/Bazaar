@@ -1,0 +1,551 @@
+/* ── Root ── */
+.pr-root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #F5E6A3;
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+  }
+  
+  /* ── Header ── */
+  .pr-header {
+    background: #EDD96A;
+    padding: 14px 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #c9a84c;
+    flex-shrink: 0;
+  }
+  
+  .pr-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .pr-back {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2C1A0E;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+  
+  .pr-wordmark {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2C1A0E;
+  }
+  
+  .pr-home-btn {
+    font-size: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #2C1A0E;
+    padding: 2px 4px;
+  }
+  
+  .pr-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .pr-cart-btn {
+    background: #B5294A;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  
+  .pr-cart-badge {
+    background: #fff;
+    color: #B5294A;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* ── Content ── */
+  .pr-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scrollbar-width: none;
+  }
+  
+  .pr-content::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* ── User Card ── */
+  .pr-user-card {
+    background: #5EC4A8;
+    border-radius: 12px;
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1.5px solid #31AA75;
+  }
+  
+  .pr-avatar {
+    font-size: 44px;
+    line-height: 1;
+  }
+  
+  .pr-user-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .pr-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #2C1A0E;
+  }
+  
+  .pr-email {
+    font-size: 12px;
+    color: #2C1A0E;
+    opacity: 0.6;
+  }
+  
+  .pr-phone {
+    font-size: 13px;
+    color: #2C1A0E;
+    opacity: 0.75;
+  }
+  
+  .pr-role {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2C1A0E;
+    opacity: 0.75;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  
+  .pr-edit-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0;
+    opacity: 0.5;
+  }
+  
+  /* ── Edit Fields ── */
+  .pr-edit-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+  
+  .pr-input {
+    padding: 8px 12px;
+    border: 1.5px solid #c9a84c;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    background: white;
+    color: #2C1A0E;
+    outline: none;
+  }
+  
+  .pr-input:focus {
+    border-color: #1A7A5E;
+    box-shadow: 0 0 0 3px rgba(26, 122, 94, 0.15);
+  }
+  
+  .pr-edit-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  
+  .pr-btn-cancel {
+    flex: 1;
+    background: #EDD96A;
+    color: #2C1A0E;
+    border: 1.5px solid #c9a84c;
+    border-radius: 8px;
+    padding: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .pr-btn-save {
+    flex: 2;
+    background: #1A7A5E;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  /* ── Stats Row ── */
+  .pr-stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  
+  .pr-stat-box {
+    background: white;
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 1.5px solid #c9a84c;
+  }
+  
+  .pr-stat-box .pr-stat-number {
+    font-size: 22px;
+    font-weight: 800;
+    color: #2C1A0E;
+    display: block;
+  }
+  
+  .pr-stat-box .pr-stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #7A5C2E;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 2px;
+  }
+  
+  /* ── Quick Links ── */
+  .pr-quick-links {
+    background: white;
+    border-radius: 12px;
+    border: 1.5px solid #c9a84c;
+    overflow: hidden;
+  }
+  
+  .pr-link-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0e8d8;
+    transition: background 0.15s;
+  }
+  
+  .pr-link-item:last-child {
+    border-bottom: none;
+  }
+  
+  .pr-link-item:hover {
+    background: #F5E6A3;
+  }
+  
+  .pr-link-item span:first-child {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  
+  .pr-link-item span:nth-child(2) {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #2C1A0E;
+  }
+  
+  .pr-link-arrow {
+    font-size: 18px;
+    color: #c9a84c;
+  }
+  
+  /* ── Toggle Card ── */
+  .pr-toggle-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1.5px solid #c9a84c;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  
+  .pr-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .pr-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2C1A0E;
+  }
+  
+  .pr-toggle-icon {
+    font-size: 18px;
+  }
+  
+  /* Toggle Switch (iOS style) */
+  .pr-toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 30px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  
+  .pr-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .pr-toggle-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ddd4c4;
+    border-radius: 30px;
+    transition: 0.3s;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+  
+  .pr-toggle-slider::before {
+    content: '';
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+  
+  .pr-toggle-switch input:checked + .pr-toggle-slider {
+    background: #1A7A5E;
+  }
+  
+  .pr-toggle-switch input:checked + .pr-toggle-slider::before {
+    transform: translateX(20px);
+  }
+  
+  .pr-toggle-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #7A5C2E;
+    font-weight: 500;
+    padding-top: 10px;
+    border-top: 1px solid #f0e8d8;
+  }
+  
+  /* ── Shop Section ── */
+  .pr-shop-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  /* Shop Card */
+  .pr-shop-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1.5px solid #c9a84c;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+  
+  .pr-shop-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  
+  .pr-shop-emoji {
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+  
+  .pr-shop-info {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .pr-shop-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2C1A0E;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .pr-shop-meta {
+    font-size: 11px;
+    color: #7A5C2E;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .pr-shop-dot {
+    opacity: 0.5;
+  }
+  
+  .pr-shop-status {
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 4px 10px;
+    flex-shrink: 0;
+  }
+  
+  .pr-status-open {
+    background: #D4EDDD;
+    color: #1A7A5E;
+  }
+  
+  .pr-status-closed {
+    background: #FCE8E8;
+    color: #A32D2D;
+  }
+  
+  .pr-manage-btn {
+    width: 100%;
+    background: #B5294A;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .pr-manage-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(181, 41, 74, 0.3);
+  }
+  
+  /* Add Shop Button */
+  .pr-add-btn {
+    width: 100%;
+    background: #EDD96A;
+    color: #2C1A0E;
+    border: 2px dashed #c9a84c;
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .pr-add-btn:hover {
+    background: #d4c05a;
+    transform: scale(1.02);
+  }
+  
+  .pr-add-icon {
+    font-size: 20px;
+  }
+  
+  /* ── Settings Footer ── */
+  .pr-settings-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4px;
+    margin-top: 4px;
+  }
+  
+  .pr-logout-btn {
+    background: none;
+    border: none;
+    color: #B5294A;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  
+  .pr-logout-btn:hover {
+    background: #FCE8E8;
+  }
+
+  /* ── Logout Item (in Quick Links) ── */
+.pr-logout-item {
+    color: #B5294A;
+    border-bottom: none !important;
+  }
+  
+  .pr-logout-item span:nth-child(2) {
+    color: #B5294A;
+    font-weight: 600;
+  }
+  
+  .pr-logout-item:hover {
+    background: #FCE8E8 !important;
+  }
+  
+  /* ── Version Footer ── */
+  .pr-version-footer {
+    display: flex;
+    justify-content: center;
+    padding: 8px 4px;
+    margin-top: 4px;
+  }
+  
+  .pr-version {
+    font-size: 11px;
+    color: #b8a898;
+  }
+  
+  .pr-version {
+    font-size: 11px;
+    color: #b8a898;
+  }

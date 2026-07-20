@@ -78,7 +78,10 @@ export default function LocalityShops({ navigate, goBack, params = {}, cart, sho
           </span>
         </div>
         <div className="ls-header-right">
-          <button className="ls-categories-btn" onClick={() => navigate('categories')}>⊞</button>
+          <button className="ls-profile-btn" onClick={() => navigate('profile')}>
+            👤
+          </button>
+          {/*<button className="ls-categories-btn" onClick={() => navigate('categories')}>⊞</button>*/}
           <button className="ls-cart-btn" onClick={() => navigate('cart')}>
             🛒 <span className="ls-cart-badge">{cartCount}</span>
           </button>
@@ -210,13 +213,13 @@ export default function LocalityShops({ navigate, goBack, params = {}, cart, sho
               <br />
               Check back later or explore other areas!
             </p>
-            <button 
+              {/*<button 
               className="ls-empty-back-btn"
               onClick={goBack}
             >
               ← Back to Map
-            </button>
-          </div>
+        </button>*/}
+            </div>
         )}
       </div>
 

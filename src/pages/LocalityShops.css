@@ -5,9 +5,9 @@
     height: 100%;
     background: #F5E6A3;
     overflow: hidden;
-    font-family: 'DM Sans', sans-serif;
-  }
-  
+      font-family: 'DM Sans', sans-serif;
+    }
+    
     /* ── Header ── */
     .ls-header {
       display: flex;
@@ -18,17 +18,17 @@
       border-bottom: 1px solid #c9a84c;
       flex-shrink: 0;
     }
-  
+    
     .ls-header-left {
       display: flex;
-    align-items: center;
-    gap: 20px;
-    flex: 0 0 auto;
-  }
-  
-  .ls-home-icon {
-    font-size: 18px;
-    cursor: pointer;
+      align-items: center;
+      gap: 20px;
+      flex: 0 0 auto;
+    }
+    
+    .ls-home-icon {
+      font-size: 18px;
+      cursor:pointer;
   }
   
   .ls-back {
@@ -427,4 +427,13 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.ls-profile-btn {
+  font-size: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #2C1A0E;
+  padding: 0 4px;
 }

@@ -46,7 +46,10 @@ export default function ProductDetail({ navigate, goBack, cart, addToCart, param
           </span>
         </div>
         <div className="pd-header-right">
-          <button className="pd-categories-btn" onClick={() => navigate('categories')}>⊞</button>
+          <button className="pd-profile-btn" onClick={() => navigate('profile')}>
+            👤
+          </button>
+          {/*<button className="pd-categories-btn" onClick={() => navigate('categories')}>⊞</button>*/}
           <button className="pd-cart-btn" onClick={() => navigate('cart')}>
             🛒 <span className="pd-cart-badge">{cartCount}</span>
           </button>

@@ -244,3 +244,12 @@
     align-self: center;
     flex-shrink: 0;
   }
+
+  .ps-profile-btn {
+    font-size: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #2C1A0E;
+    padding: 0 4px;
+  }

@@ -58,7 +58,10 @@ export default function ProductShops({ navigate, goBack, resetTo, params = {}, c
           </span>
         </div>
         <div className="ps-header-right">
-          <button className="ps-categories-btn" onClick={() => navigate('categories')}>⊞</button>
+          <button className="ps-profile-btn" onClick={() => navigate('profile')}>
+            👤
+          </button>
+          {/*<button className="ps-categories-btn" onClick={() => navigate('categories')}>⊞</button>*/}
           <button className="ps-cart-btn" onClick={() => navigate('cart')}>
             🛒 <span className="ps-cart-badge">{cartCount}</span>
           </button>

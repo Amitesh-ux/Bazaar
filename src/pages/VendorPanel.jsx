@@ -304,7 +304,7 @@ export default function VendorPanel({
         <div className="vp-screen">
           <div className="vp-header">
             <span className="vp-back" onClick={vpBack}>←</span>
-            <span className="vp-wordmark">BATTE</span>
+            <span className="vp-wordmark">SigraFind</span>
             <span style={{ width: 24 }} />
           </div>
           <div className="vp-wip"><span>Edit Profile — coming next</span></div>
@@ -748,6 +748,7 @@ function VendorHome({
   const inEditMode = isNewShop || isEditing;
 
   console.log('deleteShop in VendorHome:', deleteShop);
+  console.log('VendorHome props:', { isNewShop, readOnly, vendorShopId: shop?.id });
 
   return (
     <div className="vp-screen">
@@ -755,28 +756,31 @@ function VendorHome({
       {/* Header */}
       <div className="vp-header">
         <div className="vp-header-left">
-          {readOnly && (
-            <>
-              <span className="vp-back" onClick={goBack}>←</span>
-              <span
-                className="vp-home-icon"
-                onClick={() => navigate('findme')}
-                title="Go to Map"
-              >
-                🏠
-              </span>
-            </>
-          )}
+          <span className="vp-back" onClick={goBack}>←</span>
+          <span
+            className="vp-home-icon"
+            onClick={() => navigate('findme')}
+            title="Go to Map"
+          >
+            🏠
+          </span>
         </div>
 
         {!readOnly && !isNewShop && (
           <span className="vp-wordmark">SigraFind</span>
         )}
 
+        {isNewShop && (
+          <span className="vp-wordmark">Shop Creation</span>
+        )}
+
         <div className="vp-header-right">
           {readOnly && (
             <>
-              <button className="vp-categories-btn" onClick={() => navigate('categories')}>⊞</button>
+              <button className="ls-profile-btn" onClick={() => navigate('profile')}>
+                👤
+              </button>
+              {/*<button className="vp-categories-btn" onClick={() => navigate('categories')}>⊞</button>*/}
               <button className="vp-cart-btn" onClick={() => navigate('cart')}>
                 🛒 <span className="vp-cart-badge">{cartCount}</span>
               </button>
