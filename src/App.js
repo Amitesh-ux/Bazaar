@@ -143,54 +143,22 @@ function App() {
   }
 
   const [devRole, setDevRole] = useState('shopper');
-  const navProps = { navigate, goBack, resetTo, cart, addToCart, removeFromCart, decrementFromCart, clearCart, shops, userLocation, addShop, setVendorShopId, setDevRole, deleteShop };
+
+  // User state for unified experience
+  const [user, setUser] = useState({
+    isShopOwner: false,
+    shopId: null,  // Will be set when they select a shop
+    phone: '+91 98765 43210'
+  });
+
+  // Function to update user
+  function updateUser(updates) {
+    setUser(prev => ({ ...prev, ...updates }));
+  }
+
+  const navProps = { navigate, goBack, resetTo, cart, addToCart, removeFromCart, decrementFromCart, clearCart, shops, userLocation, addShop, setVendorShopId, deleteShop, user, updateUser };
 
   const renderScreen = () => {
-    if (devRole === 'vendor') {
-
-      // If user has no shop, show VendorPanel in edit mode
-      if (!vendorShopId) {
-        return (
-          <VendorPanel
-            isNewShop={true}
-            onComplete={(newShop) => {
-              const created = addShop(newShop);
-              setVendorShopId(created.id);
-              // Reset VP screen to home after shop creation
-              setVpScreen('home');
-              setVpParams({});
-            }}
-            shops={shops}
-            updateShopProducts={updateShopProducts}
-            updateShop={updateShop}
-            vpScreen={vpScreen}
-            setVpScreen={setVpScreen}
-            vpParams={vpParams}
-            setVpParams={setVpParams}
-            vendorShopId={null}
-            deleteShop={deleteShop}
-          />
-        );
-      }
-
-      // User has a shop → read-only mode
-      return (
-        <VendorPanel
-          isNewShop={false}
-          shops={shops}
-          vendorShopId={vendorShopId}
-          updateShopProducts={updateShopProducts}
-          updateShop={updateShop}
-          vpScreen={vpScreen}
-          setVpScreen={setVpScreen}
-          vpParams={vpParams}
-          setVpParams={setVpParams}
-          deleteShop={deleteShop}
-          navigate={navigate}
-          goBack={goBack}
-        />
-      );
-    }
 
     const { name, params } = current;
     // const navProps = { navigate, goBack, resetTo, cart, addToCart, removeFromCart, decrementFromCart, clearCart, shops, userLocation, addShop, setVendorShopId, setDevRole };
@@ -211,6 +179,7 @@ function App() {
       // case 'shopDetail':    return <ShopDetail    {...navProps} params={params} />;
       // case 'localities':    return <Localities    {...navProps} params={params} />;
       case 'localityShops': return <LocalityShops {...navProps} params={params} />;
+      case 'profile': return <Profile {...navProps} />;
       
       case 'customerShopView':
         // Find the shop by ID from params
@@ -251,11 +220,12 @@ function App() {
             setVpScreen={setVpScreen}
             vpParams={vpParams}
             setVpParams={setVpParams}
-            readOnly={true}  // ← READ-ONLY MODE FOR CUSTOMERS
+            readOnly={user.shopId !== params.shopId}  // Only editable if it's YOUR shop
             navigate={navigate}
             goBack={goBack}
             deleteShop={deleteShop}
             cart={cart}
+            user={user}
           />
         );
 
@@ -265,22 +235,6 @@ function App() {
 
   return (
     <div className="app-shell">
-      <div className="view-switcher">
-        {['shopper', 'vendor'].map(role => (
-          <button
-            key={role}
-            className={`switch-btn ${devRole === role ? 'active' : ''}`}
-            onClick={() => {
-              setDevRole(role);
-              // Reset to the correct starting screen for that role
-              if (role === 'shopper') resetTo('findme');
-              if (role === 'vendor') resetTo('vendor');
-            }}
-          >
-            {role === 'shopper' ? '🛍 Shopper' : '🏪 Shop Owner'}
-          </button>
-        ))}
-      </div>
       <div className="phone-frame">
         {renderScreen()}
       </div>
