@@ -2,28 +2,17 @@ import { useState, useEffect } from 'react';
 import Loading from './pages/Loading';
 import FindMe from './pages/FindMe';
 import ProductShops from './pages/ProductShops';
-// import ShopInventory from './pages/ShopInventory';
 import ProductDetail from './pages/ProductDetail';
 import VendorPanel from './pages/VendorPanel';
 import shopsData from './data/shops';
 import CustomerShopView from './pages/CustomerShopView';
-import Profile from './pages/Profile'
+import Profile from './pages/Profile';
+import SignUp from './pages/SignUp';
+import Login from './pages/Login';
 
 // import Categories from './pages/Categories';
 import CartScreen from './pages/CartScreen';
-// import Orders from './pages/Orders';
-// import AddShop from './pages/AddShop';
-
-
-// ── Parked screens (not in current flow) ──
-// import Home from './pages/Home';
-// import MapView from './pages/MapView';
-// import ShopDetail from './pages/ShopDetail';
-// import Localities from './pages/Localities';
 import LocalityShops from './pages/LocalityShops';
-// import Products from './pages/Products';
-// import Item from './pages/Item';
-// import AdminDash from './pages/AdminDash';
 
 import './App.css';
 
@@ -33,8 +22,6 @@ function App() {
 
   const [vpScreen, setVpScreen] = useState('home');
   const [vpParams, setVpParams] = useState({});
-
-  
 
   function navigate(name, params = {}) {
     setStack(prev => [...prev, { name, params }]);
@@ -55,12 +42,8 @@ function App() {
     );
   }
 
-  // ── Which shop VendorPanel is currently editing ──
-  // Defaults to shops[0] to preserve existing behavior.
-  // AddShop will call setVendorShopId(newShop.id) after creating a shop.
   const [vendorShopId, setVendorShopId] = useState(null);
 
-  // ── Add a new shop (from AddShop onboarding flow) ──
   function addShop(newShop) {
     const nextId = Math.max(...shops.map(s => s.id)) + 1;
     const shopWithId = { ...newShop, id: nextId };
@@ -68,7 +51,6 @@ function App() {
     return shopWithId;
   }
 
-  // ── User location (lifted so it survives role switches) ──
   const [userLocation, setUserLocation] = useState(null);
   useEffect(() => {
     if (navigator.geolocation) {
@@ -79,7 +61,7 @@ function App() {
     }
   }, []);
 
-  // Load cart from localStorage on initial render
+  // Load cart from localStorage
   const [cart, setCart] = useState(() => {
     try {
       const savedCart = localStorage.getItem('sigrafind_cart');
@@ -98,7 +80,6 @@ function App() {
       } else {
         newCart = [...prev, { ...product, qty: 1 }];
       }
-      // Save to localStorage
       localStorage.setItem('sigrafind_cart', JSON.stringify(newCart));
       return newCart;
     });
@@ -127,7 +108,6 @@ function App() {
     localStorage.removeItem('sigrafind_cart');
   }
 
-  // Add this function - it updates an existing shop in the shops array
   function updateShop(shopId, updatedData) {
     setShops(prevShops =>
       prevShops.map(shop =>
@@ -136,61 +116,140 @@ function App() {
     );
   }
 
-  // Delete a shop
   function deleteShop(shopId) {
     setShops(prevShops => prevShops.filter(shop => shop.id !== shopId));
-
-    // If the deleted shop was the vendor's shop, reset vendorShopId
     if (vendorShopId === shopId) {
       setVendorShopId(null);
+    }
+    // Also clear shopId from user if they owned this shop
+    if (user.shopId === shopId) {
+      updateUser({ isShopOwner: false, shopId: null });
     }
   }
 
   const [devRole, setDevRole] = useState('shopper');
 
-  // User state for unified experience
-  const [user, setUser] = useState({
-    name: 'Rajesh Kumar',
-    email: 'rajesh@email.com',
-    isShopOwner: false,
-    shopId: null,
-    phone: '+91 98765 43210'
+  // ──────────────────────────────────────────────
+  // 🆕 EXPANDED USER STATE
+  // ──────────────────────────────────────────────
+  const [user, setUser] = useState(() => {
+    // Try loading from localStorage first
+    try {
+      const savedUser = localStorage.getItem('sigrafind_user');
+      if (savedUser) {
+        return JSON.parse(savedUser);
+      }
+    } catch {
+      // Fall through to default
+    }
+    
+    // Default - no user (will redirect to signup)
+    return {
+      id: null,
+      name: '',
+      email: '',
+      phone: '',
+      address: '',
+      location: { lat: null, lng: null, locality: '' },
+      isShopOwner: false,
+      shopId: null,
+      createdAt: null
+    };
   });
 
-  // Function to update user
-  function updateUser(updates) {
-    setUser(prev => ({ ...prev, ...updates }));
+  // ── Save user to localStorage whenever it changes ──
+  useEffect(() => {
+    if (user.id) {
+      localStorage.setItem('sigrafind_user', JSON.stringify(user));
+    }
+  }, [user]);
+
+  // ── NEW: Create user function ──
+  function createUser(userData) {
+    const newUser = {
+      id: Date.now().toString(),
+      name: userData.name || '',
+      email: userData.email || '',
+      phone: userData.phone || '',
+      address: userData.address || '',
+      location: userData.location || { lat: null, lng: null, locality: '' },
+      isShopOwner: false,
+      shopId: null,
+      createdAt: new Date().toISOString()
+    };
+    setUser(newUser);
+    localStorage.setItem('sigrafind_user', JSON.stringify(newUser));
+    return newUser;
   }
 
-  const navProps = { navigate, goBack, resetTo, cart, addToCart, removeFromCart, decrementFromCart, clearCart, shops, userLocation, addShop, setVendorShopId, deleteShop, user, updateUser };
+  // ── UPDATE: Enhanced updateUser ──
+  function updateUser(updates) {
+    setUser(prev => {
+      const updated = { ...prev, ...updates };
+      localStorage.setItem('sigrafind_user', JSON.stringify(updated));
+      return updated;
+    });
+  }
+
+  // ── NEW: Check if user is logged in ──
+  function isUserLoggedIn() {
+    return user.id !== null && user.id !== undefined;
+  }
+
+  // ── NEW: Logout function ──
+  function logoutUser() {
+    localStorage.removeItem('sigrafind_user');
+    setUser({
+      id: null,
+      name: '',
+      email: '',
+      phone: '',
+      address: '',
+      location: { lat: null, lng: null, locality: '' },
+      isShopOwner: false,
+      shopId: null,
+      createdAt: null
+    });
+    resetTo('signup');
+  }
+
+  const navProps = { 
+    navigate, 
+    goBack, 
+    resetTo, 
+    cart, 
+    addToCart, 
+    removeFromCart, 
+    decrementFromCart, 
+    clearCart, 
+    shops, 
+    userLocation, 
+    addShop, 
+    setVendorShopId, 
+    deleteShop, 
+    user, 
+    updateUser,
+    createUser,      // NEW
+    isUserLoggedIn,  // NEW
+    logoutUser       // NEW
+  };
 
   const renderScreen = () => {
-
     const { name, params } = current;
-    // const navProps = { navigate, goBack, resetTo, cart, addToCart, removeFromCart, decrementFromCart, clearCart, shops, userLocation, addShop, setVendorShopId, setDevRole };
 
     switch (name) {
-      case 'loading': return <Loading       {...navProps} />;
-      case 'findme': return <FindMe        {...navProps} />;
-      case 'productShops': return <ProductShops  {...navProps} params={params} />;
-      // case 'shopInventory': return <ShopInventory {...navProps} params={params} />;
+      case 'loading': return <Loading {...navProps} />;
+      case 'signup':  return <SignUp {...navProps} />;
+      case 'login': return <Login {...navProps} />;
+      case 'findme': return <FindMe {...navProps} />;
+      case 'productShops': return <ProductShops {...navProps} params={params} />;
       case 'productDetail': return <ProductDetail {...navProps} params={params} />;
-      // case 'categories':    return <Categories    {...navProps} />;
-      case 'cart':          return <CartScreen    {...navProps} />;
-      // case 'orders':        return <Orders        {...navProps} />;
-      // case 'addShop':       return <AddShop       {...navProps} />;
-      // ── Parked cases ──
-      // case 'home':          return <Home          {...navProps} />;
-      // case 'map':           return <MapView       {...navProps} />;
-      // case 'shopDetail':    return <ShopDetail    {...navProps} params={params} />;
-      // case 'localities':    return <Localities    {...navProps} params={params} />;
+      case 'cart': return <CartScreen {...navProps} />;
       case 'localityShops': return <LocalityShops {...navProps} params={params} />;
       case 'profile': return <Profile {...navProps} />;
       
       case 'customerShopView':
-        // Find the shop by ID from params
         const shop = shops.find(s => s.id === params.shopId);
-        // Get the locality from the shop for navigation
         const locality = shop?.area || '';
         return (
           <CustomerShopView
@@ -200,10 +259,7 @@ function App() {
           />
         );
 
-      // case 'item':          return <Item          {...navProps} params={params} />;
-
       case 'vendorShopView':
-        // Check if this is a new shop creation
         if (params.isNew) {
           return (
             <VendorPanel
@@ -211,15 +267,12 @@ function App() {
               onComplete={(newShop) => {
                 const created = addShop(newShop);
                 setVendorShopId(created.id);
-                // Update user to be shop owner
                 updateUser({
                   isShopOwner: true,
                   shopId: created.id
                 });
-                // Reset VP screen
                 setVpScreen('home');
                 setVpParams({});
-                // Navigate back to profile
                 resetTo('profile');
               }}
               shops={shops}
@@ -237,7 +290,6 @@ function App() {
           );
         }
 
-        // Existing shop view
         const vendorShop = shops.find(s => s.id === params.shopId);
         if (!vendorShop) {
           goBack();
@@ -269,9 +321,18 @@ function App() {
           />
         );
 
-      default: return <Loading       {...navProps} />;
+      default: return <Loading {...navProps} />;
     }
   };
+
+  // ── NEW: Check if user is logged in, if not redirect to signup ──
+  useEffect(() => {
+    if (current.name !== 'loading' && current.name !== 'signup' && current.name !== 'login') {
+      if (!isUserLoggedIn()) {
+        resetTo('signup');
+      }
+    }
+  }, [current.name, isUserLoggedIn]);
 
   return (
     <div className="app-shell">

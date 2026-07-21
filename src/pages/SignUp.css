@@ -1,0 +1,224 @@
+/* ── Root ── */
+.su-root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #F5E6A3;
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+  }
+  
+  /* ── Header ── */
+  .su-header {
+    background: #EDD96A;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid #c9a84c;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .su-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .su-wordmark {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #2C1A0E;
+  }
+  
+  /* ── Content ── */
+  .su-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    scrollbar-width: none;
+  }
+  
+  .su-content::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* ── Card ── */
+  .su-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 20px 20px;
+    max-width: 420px;
+    width: 100%;
+    border: 1.5px solid #c9a84c;
+    box-shadow: 0 8px 32px rgba(44, 26, 14, 0.1);
+  }
+  
+  .su-icon {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  
+  .su-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #2C1A0E;
+    text-align: center;
+    margin: 0 0 6px;
+  }
+  
+  .su-subtitle {
+    font-size: 14px;
+    color: #7A5C2E;
+    text-align: center;
+    margin: 0 0 24px;
+    line-height: 1.5;
+  }
+  
+  /* ── Form ── */
+  .su-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .su-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .su-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2C1A0E;
+  }
+  
+  .su-input {
+    padding: 12px 14px;
+    border: 1.5px solid #c9a84c;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #2C1A0E;
+    background: #FDFBF7;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  
+  .su-input:focus {
+    border-color: #1A7A5E;
+    box-shadow: 0 0 0 4px rgba(26, 122, 94, 0.12);
+  }
+  
+  .su-input::placeholder {
+    color: #b8a898;
+  }
+  
+  .su-input--error {
+    border-color: #A32D2D;
+    background: #FFF5F5;
+  }
+  
+  .su-input--error:focus {
+    box-shadow: 0 0 0 4px rgba(163, 45, 45, 0.12);
+  }
+  
+  .su-error {
+    font-size: 12px;
+    color: #A32D2D;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  
+  /* ── Buttons ── */
+  .su-btn-primary {
+    width: 100%;
+    background: #B5294A;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(181, 41, 74, 0.3);
+    margin-top: 4px;
+  }
+  
+  .su-btn-primary:hover:not(:disabled) {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(181, 41, 74, 0.4);
+  }
+  
+  .su-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  
+  .su-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .su-btn-secondary {
+    width: 100%;
+    background: transparent;
+    color: #2C1A0E;
+    border: 1.5px solid #c9a84c;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .su-btn-secondary:hover {
+    background: #EDD96A;
+    border-color: #c9a84c;
+  }
+  
+  .su-btn-secondary strong {
+    font-weight: 700;
+    color: #B5294A;
+  }
+  
+  /* ── Divider ── */
+  .su-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0;
+  }
+  
+  .su-divider-line {
+    flex: 1;
+    height: 1px;
+    background: #EDD96A;
+  }
+  
+  .su-divider-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #b8a898;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  /* ── Terms ── */
+  .su-terms {
+    font-size: 11px;
+    color: #b8a898;
+    text-align: center;
+    margin: 16px 0 0;
+    line-height: 1.5;
+  }
