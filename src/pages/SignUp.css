@@ -222,3 +222,35 @@
     margin: 16px 0 0;
     line-height: 1.5;
   }
+
+  /* ── Phone Group ── */
+.su-phone-group {
+  display: flex;
+  gap: 8px;
+}
+
+.su-country-code {
+  padding: 12px 8px;
+  border: 1.5px solid #c9a84c;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: #2C1A0E;
+  background: #FDFBF7;
+  outline: none;
+  min-width: 80px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.su-country-code:focus {
+  border-color: #1A7A5E;
+  box-shadow: 0 0 0 4px rgba(26, 122, 94, 0.12);
+}
+
+.su-phone-group .su-input {
+  flex: 1;
+  min-width: 0;        /* ← Add this */
+  width: 100%;         /* ← Add this */
+  box-sizing: border-box; /* ← Add this */
+}

@@ -9,8 +9,6 @@ import CustomerShopView from './pages/CustomerShopView';
 import Profile from './pages/Profile';
 import SignUp from './pages/SignUp';
 import Login from './pages/Login';
-
-// import Categories from './pages/Categories';
 import CartScreen from './pages/CartScreen';
 import LocalityShops from './pages/LocalityShops';
 
@@ -172,6 +170,7 @@ function App() {
       email: userData.email || '',
       phone: userData.phone || '',
       address: userData.address || '',
+      password: userData.password || '',  // ← ADD THIS LINE
       location: userData.location || { lat: null, lng: null, locality: '' },
       isShopOwner: false,
       shopId: null,
@@ -210,7 +209,7 @@ function App() {
       shopId: null,
       createdAt: null
     });
-    resetTo('signup');
+    resetTo('login');
   }
 
   const navProps = { 
@@ -329,7 +328,7 @@ function App() {
   useEffect(() => {
     if (current.name !== 'loading' && current.name !== 'signup' && current.name !== 'login') {
       if (!isUserLoggedIn()) {
-        resetTo('signup');
+        resetTo('login');
       }
     }
   }, [current.name, isUserLoggedIn]);

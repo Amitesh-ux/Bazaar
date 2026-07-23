@@ -18,23 +18,38 @@ export default function Login({ user, navigate, resetTo }) {
     e.preventDefault();
     setError('');
     
-    if (!email.trim() || !password.trim()) {
-      setError('Please fill in all fields');
+    if (!email.trim()) {
+      setError('Email is required');
       return;
     }
-
+    if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+      setError('Enter a valid email address');
+      return;
+    }
+    
+    if (!password.trim()) {
+      setError('Password is required');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters');
+      return;
+    }
+    
     setIsLoading(true);
     
-    // Simulate login - check if user exists in localStorage
     setTimeout(() => {
       try {
         const savedUser = localStorage.getItem('sigrafind_user');
         if (savedUser) {
           const parsedUser = JSON.parse(savedUser);
-          // Simple check: email matches
           if (parsedUser.email.toLowerCase() === email.toLowerCase()) {
-            // User exists - navigate to findme
-            resetTo('findme');
+            // Check if password matches
+            if (parsedUser.password === password) {
+              resetTo('findme');
+            } else {
+              setError('Incorrect password. Please try again.');
+            }
           } else {
             setError('No account found with this email');
           }
@@ -99,7 +114,12 @@ export default function Login({ user, navigate, resetTo }) {
                 type="email"
                 placeholder="you@example.com"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  const value = e.target.value.trim();
+                  setEmail(value);
+                  setError('');
+                }}
+                maxLength="100"
                 className={`lg-input ${error ? 'lg-input--error' : ''}`}
               />
             </div>

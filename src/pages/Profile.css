@@ -549,3 +549,31 @@
     font-size: 11px;
     color: #b8a898;
   }
+
+  /* ── Phone Group in Profile ── */
+.pr-phone-group {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.pr-country-code {
+  padding: 8px 8px;
+  border: 1.5px solid #c9a84c;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: #2C1A0E;
+  background: white;
+  outline: none;
+  min-width: 75px;
+  cursor: pointer;
+}
+
+.pr-country-code:focus {
+  border-color: #1A7A5E;
+}
+
+.pr-phone-group .pr-input {
+  flex: 1;
+}

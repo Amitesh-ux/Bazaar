@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import './Profile.css';
 
-function Profile({ navigate, goBack, user, updateUser, shops, cart }) {
+function Profile({ navigate, goBack, user, updateUser, shops, cart, logoutUser }) {
+  // ── Edit states ──
   const [isEditing, setIsEditing] = useState(false);
-  const [tempUser, setTempUser] = useState({ ...user });
+  const [editName, setEditName] = useState(user.name || '');
+  const [editEmail, setEditEmail] = useState(user.email || '');
+  const [editPhone, setEditPhone] = useState(user.phone || '');
+  const [editAddress, setEditAddress] = useState(user.address || '');
+  const [countryCode, setCountryCode] = useState('+91');
 
   const handleToggleOwner = () => {
     updateUser({ isShopOwner: !user.isShopOwner });
@@ -18,8 +23,27 @@ function Profile({ navigate, goBack, user, updateUser, shops, cart }) {
   };
 
   const handleSaveProfile = () => {
-    updateUser(tempUser);
+    updateUser({
+      name: editName,
+      email: editEmail,
+      phone: editPhone,
+      address: editAddress
+    });
     setIsEditing(false);
+  };
+
+  const handleCancelEdit = () => {
+    setEditName(user.name || '');
+    setEditEmail(user.email || '');
+    setEditPhone(user.phone || '');
+    setEditAddress(user.address || '');
+    setIsEditing(false);
+  };
+
+  const handleLogout = () => {
+    if (logoutUser) {
+      logoutUser();
+    }
   };
 
   const userShop = user.shopId ? shops.find(s => s.id === user.shopId) : null;
@@ -48,30 +72,69 @@ function Profile({ navigate, goBack, user, updateUser, shops, cart }) {
           <div className="pr-avatar">👤</div>
           <div className="pr-user-info">
             {isEditing ? (
-              <div className="pr-edit-fields">
-                <input 
-                  className="pr-input"
-                  value={tempUser.name}
-                  onChange={(e) => setTempUser({...tempUser, name: e.target.value})}
-                  placeholder="Full Name"
-                />
-                <input 
-                  className="pr-input"
-                  value={tempUser.email}
-                  onChange={(e) => setTempUser({...tempUser, email: e.target.value})}
-                  placeholder="Email"
-                />
-                <input 
-                  className="pr-input"
-                  value={tempUser.phone}
-                  onChange={(e) => setTempUser({...tempUser, phone: e.target.value})}
-                  placeholder="Phone"
-                />
+              <>
+                <div className="pr-edit-fields">
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    value={editName}
+                    onChange={(e) => setEditName(e.target.value)}
+                    maxLength="50"
+                    className="pr-input"
+                  />
+                  
+                  <input
+                    type="email"
+                    placeholder="Email"
+                    value={editEmail}
+                    onChange={(e) => setEditEmail(e.target.value)}
+                    maxLength="100"
+                    className="pr-input"
+                  />
+                  
+                  <div className="pr-phone-group">
+                    <select 
+                      className="pr-country-code"
+                      value={countryCode}
+                      onChange={(e) => setCountryCode(e.target.value)}
+                    >
+                      <option value="+91">🇮🇳 +91</option>
+                      <option value="+1">🇺🇸 +1</option>
+                      <option value="+44">🇬🇧 +44</option>
+                      <option value="+61">🇦🇺 +61</option>
+                      <option value="+81">🇯🇵 +81</option>
+                      <option value="+86">🇨🇳 +86</option>
+                      <option value="+971">🇦🇪 +971</option>
+                    </select>
+                    <input
+                      type="tel"
+                      placeholder="98765 43210"
+                      value={editPhone}
+                      onChange={(e) => {
+                        const digitsOnly = e.target.value.replace(/\D/g, '');
+                        if (digitsOnly.length <= 10) {
+                          setEditPhone(digitsOnly);
+                        }
+                      }}
+                      maxLength="10"
+                      className="pr-input"
+                    />
+                  </div>
+                  
+                  <input
+                    type="text"
+                    placeholder="Address"
+                    value={editAddress}
+                    onChange={(e) => setEditAddress(e.target.value)}
+                    maxLength="200"
+                    className="pr-input"
+                  />
+                </div>
                 <div className="pr-edit-actions">
-                  <button className="pr-btn-cancel" onClick={() => setIsEditing(false)}>Cancel</button>
+                  <button className="pr-btn-cancel" onClick={handleCancelEdit}>Cancel</button>
                   <button className="pr-btn-save" onClick={handleSaveProfile}>Save</button>
                 </div>
-              </div>
+              </>
             ) : (
               <>
                 <div className="pr-name">{user.name || 'Your Name'}</div>
@@ -119,8 +182,8 @@ function Profile({ navigate, goBack, user, updateUser, shops, cart }) {
             <span>Saved Addresses</span>
             <span className="pr-link-arrow">›</span>
           </div>
-          {/* Logout - Now in the same style as quick links */}
-          <div className="pr-link-item pr-logout-item" onClick={() => {/* handle logout */}}>
+          {/* Logout */}
+          <div className="pr-link-item pr-logout-item" onClick={handleLogout}>
             <span>🚪</span>
             <span>Log Out</span>
             <span className="pr-link-arrow">›</span>
